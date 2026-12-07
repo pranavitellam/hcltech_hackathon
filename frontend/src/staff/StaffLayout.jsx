@@ -6,6 +6,7 @@ export default function StaffLayout() {
   const { user } = useAuth();
   const links = [["/staff", "Dashboard"]];
   if (user.role === "underwriter") links.push(["/staff/referred", "Referred proposals"]);
+  if (user.role !== "underwriter") links.push(["/staff/claims", "Claims queue"]);
   return (
     <Shell area="Staff" links={links}>
       <Outlet />
@@ -21,7 +22,7 @@ export function StaffHome() {
       <p className="muted">
         {user.role === "underwriter"
           ? "Referred proposals are in the queue above."
-          : "The claims queue arrives in step 6."}
+          : "The claims queue is in the menu above."}
       </p>
     </>
   );

@@ -1,0 +1,8 @@
+/* The claims queue. Everything else reuses the shared classes. */
+
+.authority { font-size: 0.95rem; }
+.queue-amount { white-space: nowrap; }
+.queue-row.beyond { border-left: 4px solid var(--warning, #a96a00); }
+.decision-form { align-items: flex-end; }
+.decision-form .field { min-width: 160px; }
+.escalate { margin-top: 8px; }

@@ -9,6 +9,12 @@ export function setAccessToken(token) {
   accessToken = token;
 }
 
+// For requests api() cannot carry (a FormData upload sets its own Content-Type).
+// Call refreshSession() first if the token may have expired.
+export function authHeaders() {
+  return accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+}
+
 export class ApiError extends Error {
   constructor(status, body) {
     super(body?.detail || "Something went wrong. Please try again.");
@@ -18,8 +24,9 @@ export class ApiError extends Error {
   }
 }
 
-function send(path, { method = "GET", body, auth = true } = {}) {
-  const headers = { Accept: "application/json" };
+// `extra` carries one-off request headers (e.g. Idempotency-Key on a payment).
+function send(path, { method = "GET", body, auth = true, headers: extra } = {}) {
+  const headers = { Accept: "application/json", ...(extra || {}) };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
   return fetch(path, {

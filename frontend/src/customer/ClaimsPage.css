@@ -1,0 +1,28 @@
+/* Claims: the status tracker and the readiness check. Everything else reuses the
+   shared classes (card, table, badge, banner, row, field, checks, details). */
+
+.tracker { list-style: none; padding: 0; margin: 8px 0 0; }
+.tracker li { position: relative; padding: 0 0 18px 28px; border-left: 2px solid var(--border, #dde1e7); }
+.tracker li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tracker li::before {
+  content: ""; position: absolute; left: -8px; top: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff; border: 2px solid var(--border, #dde1e7);
+}
+.tracker li.done::before { background: var(--success, #1d7a46); border-color: var(--success, #1d7a46); }
+.tracker li.in_progress::before { background: var(--warning, #a96a00); border-color: var(--warning, #a96a00); }
+.tracker .step-name { font-weight: 600; }
+.tracker .step-when { color: var(--muted); font-size: 0.85rem; margin-left: 8px; }
+.tracker .step-note { display: block; color: var(--muted); font-size: 0.9rem; }
+
+.readiness { list-style: none; padding: 0; margin: 8px 0 0; }
+.readiness li { padding: 8px 0 8px 26px; position: relative; border-top: 1px solid var(--border, #eceff3); }
+.readiness li:first-child { border-top: 0; }
+.readiness li::before { position: absolute; left: 0; top: 8px; font-weight: 700; }
+.readiness li.ok::before { content: "\2713"; color: var(--success, #1d7a46); }
+.readiness li.attention::before { content: "!"; color: var(--warning, #a96a00); }
+.readiness li.info::before { content: "i"; color: var(--primary, #1f4fd8); font-style: italic; }
+.readiness .check-label { font-weight: 600; display: block; }
+.readiness .check-detail { color: var(--muted); font-size: 0.92rem; }
+
+.claim-disclaimer { font-size: 0.9rem; margin-top: 12px; }
+.doc-upload { align-items: flex-end; }

@@ -28,16 +28,16 @@ from typing import Any
 from pydantic import ValidationError
 from sqlalchemy import Connection, text
 
+from app.advisor.schemas import (
+    DISCLAIMER, AdvisorAnswer, AdvisorContext, AskRequest, ExcludedPlanOut, NeedIn,
+    RecommendationOut,
+)
 from app.audit.service import record
 from app.catalog.service import PlanFilters, PlanOut, apply_filters, list_plans, sort_plans
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.pricing.engine import Member, inr, lakh_label
 from app.pricing.schemas import MemberIn
-from app.advisor.schemas import (
-    DISCLAIMER, AdvisorAnswer, AdvisorContext, AskRequest, ExcludedPlanOut, NeedIn,
-    RecommendationOut,
-)
 
 MODULE = "AI-A"
 PURPOSE = "extract_needs"
@@ -205,11 +205,12 @@ def extract_offline(message: str) -> NeedIn:
 def _model_extract(message: str) -> dict[str, Any] | None:
     """Ask the model for the need as JSON. Returns None when there is no model.
 
-    >>> TO USE THE REAL GATEWAY: replace the body of the `try` block below with
-    >>>     from app.ai_gateway import extract_json
-    >>>     return extract_json(module=MODULE, purpose=PURPOSE, prompt=message, schema=NeedIn)
-    The gateway is imported lazily so this module never depends on it at import time,
-    and the import failing is just "no model" (we fall back to extract_offline).
+    THIS IS THE ONLY SEAM. The two lines inside the `try` block below are the whole
+    adapter: change the imported name and the call to match whatever app.ai_gateway
+    finally exports, and the advisor runs on the real model with nothing else touched.
+    The import is lazy, so this module never depends on the gateway at import time and
+    an absent (or still half-written) gateway simply means "no model": we fall back to
+    extract_offline, the deterministic reader.
     """
     settings = get_settings()
     if not settings.ai_enabled or not settings.openai_api_key:
@@ -268,16 +269,30 @@ def _merge(need: Need, ctx: AdvisorContext | None) -> Need:
 # 3. Ranking and wording -- all in code
 # =====================================================================================
 
+def _pct(value: Decimal) -> str:
+    """10.00 -> '10', 0.00 -> '0'. Decimal.normalize() would give '1E+1'."""
+    s = f"{value:f}"
+    return (s.rstrip("0").rstrip(".") or "0") if "." in s else s
+
+
 def _years(months: int) -> str:
-    if months % 12 == 0:
-        y = months // 12
-        return f"{y}-year ({months}-month)" if y else f"{months}-month"
+    """Adjectival: '3-year (36-month)'."""
+    if months % 12 == 0 and months:
+        return f"{months // 12}-year ({months}-month)"
     return f"{months}-month"
+
+
+def _duration(months: int) -> str:
+    """Noun phrase: '3 years (36 months)'."""
+    if months % 12 == 0 and months:
+        y = months // 12
+        return f"{y} year{'s' if y != 1 else ''} ({months} months)"
+    return f"{months} months"
 
 
 def _flags(p: PlanOut) -> list[str]:
     out = [f"{_years(p.ped_waiting_months)} waiting period for pre-existing conditions"]
-    out.append("No co-payment" if p.copay_pct == 0 else f"{p.copay_pct.normalize():f}% co-payment")
+    out.append("No co-payment" if p.copay_pct == 0 else f"{_pct(p.copay_pct)}% co-payment")
     out.append(f"Room: {p.room_rent_rule.lower()}")
     out.append(f"{p.cashless_hospitals:,} cashless hospitals")
     out.append("Maternity covered" if p.maternity_covered else "No maternity cover")
@@ -292,14 +307,14 @@ def _reason(p: PlanOut, need: Need) -> str:
         "waiting": f"the shortest wait you can afford: {_years(p.ped_waiting_months)} "
                    "for pre-existing conditions",
         "no_copay": ("no co-payment, so you pay nothing out of pocket on a covered claim"
-                     if p.copay_pct == 0 else f"a {p.copay_pct.normalize():f}% co-payment"),
+                     if p.copay_pct == 0 else f"a {_pct(p.copay_pct)}% co-payment"),
         "maternity": (f"maternity: {p.maternity_cover.lower()}" if p.maternity_covered
                       else "no maternity cover"),
         "hospitals": f"{p.cashless_hospitals:,} cashless hospitals",
         "budget": f"the lowest premium that fits, {inr(p.premium.plan_premium)} a year",
     }[need.primary]
     extras = [f"{p.room_rent_rule.lower()} room rent",
-              f"{p.claim_settlement_ratio.normalize():f}% claim settlement ratio"]
+              f"{_pct(p.claim_settlement_ratio)}% claim settlement ratio"]
     return f"{p.name} from {p.insurer} gives you {lead}; {' and '.join(extras)}."
 
 
@@ -438,7 +453,7 @@ def ask(conn: Connection, req: AskRequest, *, user_id: uuid.UUID | None = None,
             if need.maternity_required and not p.maternity_covered:
                 why.append("it has no maternity cover")
             if need.no_copay_required and p.copay_pct > 0:
-                why.append(f"it carries a {p.copay_pct.normalize():f}% co-payment")
+                why.append(f"it carries a {_pct(p.copay_pct)}% co-payment")
             excluded.append(ExcludedPlanOut(
                 planId=p.code, insurer=p.insurer, planName=p.name, annualPremium=premium,
                 reason=f"{p.name} was left out because " + " and ".join(why) + "."))
@@ -458,8 +473,8 @@ def ask(conn: Connection, req: AskRequest, *, user_id: uuid.UUID | None = None,
                 excluded.append(ExcludedPlanOut(
                     planId=p.code, insurer=p.insurer, planName=p.name, annualPremium=_premium(p),
                     reason=(f"{p.name} was left out because it asks you to pay "
-                            f"{p.copay_pct.normalize():f}% of every claim (co-payment) and makes you "
-                            f"wait {_years(p.ped_waiting_months)} for pre-existing conditions, while "
+                            f"{_pct(p.copay_pct)}% of every claim (co-payment) and makes you "
+                            f"wait {_duration(p.ped_waiting_months)} for pre-existing conditions, while "
                             "plans with no co-payment fit your budget.")))
             else:
                 kept.append(p)

@@ -93,7 +93,10 @@ def _events(conn: Connection, claim_id) -> list[EventOut]:
 def _documents(conn: Connection, claim_id) -> list[DocumentOut]:
     rows = conn.execute(text(
         """SELECT doc_type, status, original_filename, size_bytes, uploaded_at
-           FROM claim_document WHERE claim_id = :c ORDER BY created_at, doc_type"""
+           FROM claim_document WHERE claim_id = :c
+           ORDER BY CASE doc_type WHEN 'id_card' THEN 0 WHEN 'doctors_advice' THEN 1
+                                  WHEN 'cost_estimate' THEN 2 WHEN 'discharge_summary' THEN 3
+                                  ELSE 4 END"""
     ), {"c": claim_id}).mappings().all()
     return [DocumentOut(
         doc_type=r["doc_type"], label=DOC_LABELS.get(r["doc_type"], r["doc_type"]), status=r["status"],

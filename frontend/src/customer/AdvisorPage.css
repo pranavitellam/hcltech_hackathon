@@ -1,0 +1,82 @@
+/* AI-A, the plan advisor. Only what the shared stylesheet does not already give us. */
+
+.advisor-chat {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.advisor-chat textarea {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: .6rem .7rem;
+  font: inherit;
+  border: 1px solid #c9d2dd;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.advisor-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.advisor-examples button {
+  font: inherit;
+  font-size: .85rem;
+  background: #f1f5f9;
+  border: 1px solid #d7dee7;
+  border-radius: 999px;
+  padding: .2rem .7rem;
+  cursor: pointer;
+}
+
+.advisor-bubble {
+  background: #f1f5f9;
+  border-left: 3px solid #2d6cdf;
+  padding: .6rem .8rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.advisor-plan.above-budget {
+  border-color: #e0b24c;
+  background: #fffdf6;
+}
+
+.advisor-plan .advisor-premium {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.advisor-flags {
+  list-style: none;
+  margin: .5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.advisor-flags li {
+  font-size: .8rem;
+  background: #eef2f7;
+  border-radius: 4px;
+  padding: .1rem .45rem;
+}
+
+.advisor-excluded li {
+  margin-bottom: .35rem;
+}
+
+.advisor-disclaimer {
+  position: sticky;
+  bottom: 0;
+  margin-top: 1rem;
+  padding: .5rem .7rem;
+  background: #fffbe8;
+  border: 1px solid #e6d9a2;
+  border-radius: 6px;
+  font-size: .9rem;
+}

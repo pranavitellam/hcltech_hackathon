@@ -21,9 +21,13 @@ FREE_LOOK_DAYS = 30
 
 
 def term_dates(start: date) -> tuple[date, date]:
-    """One year of cover: 26 Nov 2026 to 25 Nov 2027, and the free-look end."""
+    """One year of cover: 26 Nov 2026 to 25 Nov 2027, and the free-look end.
+
+    The 30 free-look days are counted inclusive of the start date, so cover starting on
+    26 Nov 2026 can be cancelled up to and including 25 Dec 2026 (brief, scenario 11).
+    """
     end = date(start.year + 1, start.month, start.day) - timedelta(days=1)
-    return end, start + timedelta(days=FREE_LOOK_DAYS)
+    return end, start + timedelta(days=FREE_LOOK_DAYS - 1)
 
 
 def _wording_version(conn: Connection, plan_id, on: date) -> str:
