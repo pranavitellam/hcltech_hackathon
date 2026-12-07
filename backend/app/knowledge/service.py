@@ -251,7 +251,11 @@ def retrieve(conn: Connection, question: str, *, plan_id: uuid.UUID | None = Non
             document_id=r["document_id"], title=r["title"], version=r["version"],
             effective_date=r["effective_date"], section=r["section"], chunk_text=clean,
             cosine=float(r["cosine"]), fts_rank=r["fts_rank"], vec_rank=r["vec_rank"],
-            rrf=fused, score=round(blended_score(question, clean, float(r["cosine"])), 4),
+            rrf=fused,
+            # The section heading counts towards the score too: it is the part of the
+            # chunk weighted 'A' in the stored tsvector.
+            score=round(blended_score(question, r["section"] + " " + clean,
+                                      float(r["cosine"])), 4),
         ))
     hits.sort(key=lambda h: (h.rrf, h.score), reverse=True)
     return hits[:limit]

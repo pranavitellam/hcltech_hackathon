@@ -179,6 +179,26 @@ to payment**; the API refuses the rest, not just the screen.
 The people covered must match the quote, so the premium cannot drift. Cover starts the day
 after purchase, and entry ages are worked out on that date.
 
+## Claims
+
+| Endpoint | Who | What |
+|----------|-----|------|
+| `POST /api/customer/claims`, `GET /api/customer/claims[/{no}]` | customer | Raise and track a claim on your own active policy, with its event tracker |
+| `GET /api/customer/claims/{no}/readiness` | customer | **Claim Readiness Check**: policy active on the admission date, waiting periods, documents still due, and non-payable items read from the wording version frozen on the policy. It never says a claim will be paid |
+| `POST /api/customer/claims/{no}/documents` | customer | Upload to `UPLOAD_DIR/claims/<claim_no>/`, limited by `MAX_UPLOAD_MB` and `ALLOWED_UPLOAD_TYPES` |
+| `GET /api/staff/claims`, `POST /api/staff/claims/{no}/decision` | claims officer, senior manager | The queue and the decision. A claims officer may decide up to `claim_authority.max_claim_amount` (INR 1,00,000 in the seed) and must escalate above it |
+
+## Audit trail
+
+`audit_log` is append-only and hash-chained: each row's hash covers the row before it, and
+the API's database role has no UPDATE, DELETE or TRUNCATE on it. Rows are written in the
+same transaction as the action they record, so the log and the data can never disagree.
+
+- `GET /api/admin/audit` — read the trail, filtered by action or entity.
+- `GET /api/admin/audit/verify` — re-walk the whole chain. In the UI: **Admin → Audit trail
+  → Verify the chain**. A test proves that editing a row (even with the trigger disabled)
+  makes verification fail and names the broken entry.
+
 ## Demo clock
 
 The brief's demo takes place on **25 Nov 2026** (the new policy starts 26 Nov 2026, the

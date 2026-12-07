@@ -1,0 +1,52 @@
+/* Ask SecureShield. Only what the shared stylesheet does not already cover. */
+
+.assistant-ask .assistant-example {
+  margin: 4px 6px 0 0;
+  font-weight: normal;
+}
+
+.assistant-answer .assistant-text {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 10px 0 14px;
+  white-space: pre-wrap;
+}
+
+.assistant-sources {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.assistant-sources h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.assistant-sources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.assistant-sources li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.assistant-sources li:last-child {
+  border-bottom: 0;
+}
+
+.assistant-disclaimer {
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* The shared stylesheet has .banner.error and .banner.success but no warning. */
+.banner.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}

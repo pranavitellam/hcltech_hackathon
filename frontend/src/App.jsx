@@ -9,6 +9,9 @@ import QuotesPage, { QuoteDetailPage } from "./customer/QuotesPage.jsx";
 import ProposalsPage from "./customer/ProposalsPage.jsx";
 import ProposalPage from "./customer/ProposalPage.jsx";
 import ClaimsPage, { ClaimDetailPage } from "./customer/ClaimsPage.jsx";
+import PaymentPage from "./customer/PaymentPage.jsx";
+import PoliciesPage, { PolicyDetailPage } from "./customer/PoliciesPage.jsx";
+import AdvisorPage from "./customer/AdvisorPage.jsx";
 import QuickQuote from "./catalog/QuickQuote.jsx";
 import PlansPage from "./catalog/PlansPage.jsx";
 import ComparePage from "./catalog/ComparePage.jsx";
@@ -32,6 +35,7 @@ function PublicLayout() {
         <nav>
           <NavLink to="/plans">Plans</NavLink>
           <NavLink to="/compare">Compare</NavLink>
+          <NavLink to="/advisor">Advisor</NavLink>
         </nav>
         {user ? (
           <Link className="button small" to={user.home}>My account</Link>
@@ -75,6 +79,7 @@ export default function App() {
         <Route path="/" element={<PublicHome />} />
         <Route path="/plans" element={<PlansPage />} />
         <Route path="/compare" element={<ComparePage />} />
+        <Route path="/advisor" element={<AdvisorPage />} />
         <Route path="/quote/:code" element={<QuotePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
@@ -86,6 +91,10 @@ export default function App() {
         <Route path="quotes/:ref" element={<QuoteDetailPage />} />
         <Route path="proposals" element={<ProposalsPage />} />
         <Route path="proposals/:no" element={<ProposalPage />} />
+        <Route path="proposals/:no/pay" element={<PaymentPage />} />
+        <Route path="policies" element={<PoliciesPage />} />
+        <Route path="policies/:policy_no" element={<PolicyDetailPage />} />
+        <Route path="advisor" element={<AdvisorPage />} />
         <Route path="claims" element={<ClaimsPage />} />
         <Route path="claims/:no" element={<ClaimDetailPage />} />
       </Route>

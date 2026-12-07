@@ -213,12 +213,15 @@ class TestKnowledgeBase:
     def test_the_answer_is_logged_as_an_ai_interaction(self, conn):
         priya = conn.execute(text("SELECT id FROM app_user WHERE lower(email) = :e"),
                              {"e": PRIYA}).scalar()
-        before = conn.execute(text("SELECT count(*) FROM ai_interaction WHERE purpose = 'answer'")).scalar()
+        # created_at is now(), identical for every row of this transaction, so count
+        # the rows for this user rather than relying on an ordering.
+        count = text("SELECT count(*) FROM ai_interaction WHERE purpose='answer' AND user_id = :u")
+        before = conn.execute(count, {"u": priya}).scalar()
         assistant.ask(conn, AskRequest(question=WAITING_Q), customer_id=priya)
         row = conn.execute(text(
-            "SELECT * FROM ai_interaction WHERE purpose = 'answer' ORDER BY created_at DESC LIMIT 1"
-        )).mappings().first()
-        after = conn.execute(text("SELECT count(*) FROM ai_interaction WHERE purpose = 'answer'")).scalar()
+            "SELECT * FROM ai_interaction WHERE purpose = 'answer' AND user_id = :u LIMIT 1"
+        ), {"u": priya}).mappings().first()
+        after = conn.execute(count, {"u": priya}).scalar()
         assert after == before + 1
         assert row["module"] == "AI-B" and row["confidence"] == "HIGH"
         assert row["outcome"] == "disabled" and row["fallback_used"] is True   # AI is off

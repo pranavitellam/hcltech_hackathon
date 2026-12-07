@@ -179,7 +179,10 @@ def ask_model(
     model_name = settings.openai_chat_model
     prompt = _prompt(safe, schema)
     last_outcome = "error"
-    with ThreadPoolExecutor(max_workers=1) as pool:
+    # Not a `with` block: on a timeout the caller must return immediately, and the
+    # executor's __exit__ would otherwise wait for the slow call to finish.
+    pool = ThreadPoolExecutor(max_workers=1)
+    try:
         for attempt in (0, 1):
             try:
                 future = pool.submit(
@@ -201,6 +204,8 @@ def ask_model(
                 continue
             outcome = "ok" if attempt == 0 else "retried_ok"
             return finish(outcome, parsed, fallback_used=False, retries=attempt, model=model_name)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
     # Schema failed twice: exactly one retry was allowed, so fall back.
     return finish(last_outcome, fallback, fallback_used=True, retries=1, model=model_name)
@@ -225,16 +230,18 @@ def embed_text(raw: str, *, conn: Connection | None = None,
                              fallback_used=True, latency_ms=int((time.monotonic() - started) * 1000))
         _log(conn, spec, user_id=user_id, question=safe[:200], fields=["text"], result=result)
         return stub_vector(safe), False
+    pool = ThreadPoolExecutor(max_workers=1)
     try:
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            future = pool.submit(client.embed, text=safe, model=settings.openai_embedding_model,
-                                 timeout=settings.ai_timeout_seconds)
-            vector = future.result(timeout=settings.ai_timeout_seconds)
+        future = pool.submit(client.embed, text=safe, model=settings.openai_embedding_model,
+                             timeout=settings.ai_timeout_seconds)
+        vector = future.result(timeout=settings.ai_timeout_seconds)
         outcome, used = "ok", True
     except FutureTimeout:
         vector, outcome, used = stub_vector(safe), "timeout", False
     except Exception:                                          # noqa: BLE001
         vector, outcome, used = stub_vector(safe), "error", False
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
     result = ModelResult(value={"dims": len(vector)}, outcome=outcome, fallback_used=not used,
                          latency_ms=int((time.monotonic() - started) * 1000),
                          model=settings.openai_embedding_model)
