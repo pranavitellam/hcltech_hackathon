@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1120" width="1700" height="1120" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+<rect x="0" y="0" width="1700" height="1120" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1700" height="86" rx="0" fill="url(#hd)" stroke="none" stroke-width="1.5"/>
+<text x="40" y="40" font-size="28" font-weight="700" fill="#fff" text-anchor="start" >SecureShield — Insurance Marketplace · Final Architecture &amp; AI Pipeline</text>
+<text x="40" y="70" font-size="16" font-weight="400" fill="#c7d2fe" text-anchor="start" >Use Case 2 · React 19 + FastAPI + PostgreSQL/pgvector + LLM</text>
+<text x="1660" y="48" font-size="19" font-weight="600" fill="#fde68a" text-anchor="end" font-style="italic">“Code calculates. AI explains. Every answer cites its source.”</text>
+<rect x="20" y="106" width="230" height="560" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="135.0" y="134" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle" >Tech Stack</text>
+<text x="36" y="174" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Frontend</text>
+<text x="36" y="192" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >React 19 + Vite + TS</text>
+<text x="36" y="219" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >UI</text>
+<text x="36" y="237" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >Material UI · React Router</text>
+<text x="36" y="264" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Backend</text>
+<text x="36" y="282" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >Python 3.11 + FastAPI</text>
+<text x="36" y="309" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Validation</text>
+<text x="36" y="327" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >Pydantic (API + AI JSON)</text>
+<text x="36" y="354" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >ORM / Migrations</text>
+<text x="36" y="372" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >SQLAlchemy + Alembic</text>
+<text x="36" y="399" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >AI / RAG</text>
+<text x="36" y="417" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >LangChain · OpenAI / Gemini</text>
+<text x="36" y="444" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Vector store</text>
+<text x="36" y="462" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >pgvector (in Postgres)</text>
+<text x="36" y="489" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Auth</text>
+<text x="36" y="507" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >JWT + bcrypt · RBAC</text>
+<text x="36" y="534" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Payment</text>
+<text x="36" y="552" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >Mock gateway · idempotency key</text>
+<text x="36" y="579" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Tests</text>
+<text x="36" y="597" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >pytest</text>
+<text x="36" y="624" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start" >Run</text>
+<text x="36" y="642" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >Docker Compose</text>
+<rect x="1430" y="106" width="250" height="560" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1555.0" y="134" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle" >What makes us different</text>
+<rect x="1442" y="160" width="226" height="112" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="1454" y="184" font-size="13.5" font-weight="700" fill="#92400e" text-anchor="start" >D1 · “Why?” on every number</text>
+<text x="1454" y="208" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >Premium &amp; underwriting</text>
+<text x="1454" y="227" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >return a step-by-step trace</text>
+<text x="1454" y="246" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >(table, version, factor)</text>
+<rect x="1442" y="284" width="226" height="112" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="1454" y="308" font-size="13.5" font-weight="700" fill="#92400e" text-anchor="start" >D2 · Claim Readiness Check</text>
+<text x="1454" y="332" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >Waiting period, docs, non-</text>
+<text x="1454" y="351" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >payable items checked before</text>
+<text x="1454" y="370" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >claiming · never “will pay”</text>
+<rect x="1442" y="408" width="226" height="112" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="1454" y="432" font-size="13.5" font-weight="700" fill="#92400e" text-anchor="start" >D3 · Version-aware answers</text>
+<text x="1454" y="456" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >Answers use the wording</text>
+<text x="1454" y="475" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >in force on the policy</text>
+<text x="1454" y="494" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >start date</text>
+<rect x="1442" y="532" width="226" height="112" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1"/>
+<text x="1454" y="556" font-size="13.5" font-weight="700" fill="#92400e" text-anchor="start" >D4 · AI Trust Panel</text>
+<text x="1454" y="580" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >Every AI call logged: masked</text>
+<text x="1454" y="599" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >input, sources, schema ✔,</text>
+<text x="1454" y="618" font-size="12.5" font-weight="400" fill="#44403c" text-anchor="start" >latency · injection ignored</text>
+<rect x="330" y="106" width="300" height="54" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="480" y="130" font-size="16" font-weight="700" fill="#075985" text-anchor="middle" >Customer</text>
+<text x="480" y="150" font-size="12.5" font-weight="400" fill="#0c4a6e" text-anchor="middle" >Quote · Buy · Claim · Ask</text>
+<rect x="1050" y="106" width="300" height="54" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1200" y="130" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle" >Claims Staff / Underwriter</text>
+<text x="1200" y="150" font-size="12.5" font-weight="400" fill="#4c1d95" text-anchor="middle" >Review referrals · decide claims</text>
+<line x1="480" y1="160" x2="480" y2="182" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1200" y1="160" x2="1200" y2="182" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="270" y="184" width="1140" height="66" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="840.0" y="210" font-size="18" font-weight="700" fill="#3730a3" text-anchor="middle" >Frontend — React 19 + Vite</text>
+<text x="840.0" y="234" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >Quick Quote · KYC Register · Plans &amp; Compare · Premium “Why?” · Proposal · Pay · My Policies · Claims + Readiness · Plan Advisor · Ask SecureShield · Trust Panel</text>
+<line x1="840.0" y1="250" x2="840.0" y2="272" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<text x="910.0" y="266" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" >REST / JSON + JWT</text>
+<rect x="270" y="274" width="1140" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="840.0" y="298" font-size="17" font-weight="700" fill="#166534" text-anchor="middle" >FastAPI Backend (Python) — business rules live in code</text>
+<rect x="285" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="360.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Auth &amp; KYC</text>
+<text x="360.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >PAN encrypted</text>
+<text x="360.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >+ masked</text>
+<rect x="445.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="520.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Plans</text>
+<text x="520.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >catalogue,</text>
+<text x="520.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >compare</text>
+<rect x="605.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="680.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Rating Engine</text>
+<text x="680.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >versioned tables</text>
+<text x="680.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >+ trace (D1)</text>
+<rect x="765.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="840.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Underwriting</text>
+<text x="840.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >Accept / Refer /</text>
+<text x="840.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >Decline + reason</text>
+<rect x="925.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="1000.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Payment</text>
+<text x="1000.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >mock, idempotency</text>
+<text x="1000.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >key → 1 policy</text>
+<rect x="1085.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="1160.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Policy</text>
+<text x="1160.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >wording version</text>
+<text x="1160.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >frozen at start</text>
+<rect x="1245.0" y="310" width="150.0" height="72" rx="9" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+<text x="1320.0" y="332" font-size="13.5" font-weight="700" fill="#14532d" text-anchor="middle" >Claims</text>
+<text x="1320.0" y="352" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >tracker + eligibility</text>
+<text x="1320.0" y="368" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" >Readiness (D2)</text>
+<rect x="285" y="392" width="1110" height="24" rx="6" fill="#dcfce7" stroke="none" stroke-width="1.5"/>
+<text x="840.0" y="409" font-size="12.5" font-weight="600" fill="#166534" text-anchor="middle" >Pydantic validation · JWT + RBAC · PII masking in logs · Audit log · Error handling</text>
+<line x1="555.0" y1="424" x2="555.0" y2="446" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="976.8" y1="424" x2="976.8" y2="446" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="270" y="448" width="1140" height="438" rx="12" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+<text x="840.0" y="472" font-size="17" font-weight="700" fill="#6b21a8" text-anchor="middle" >AI Layer — LLM understands &amp; explains, never calculates</text>
+<rect x="280" y="490" width="366.6666666666667" height="352" rx="10" fill="#ffffff" stroke="#c084fc" stroke-width="1.2"/>
+<text x="294" y="514" font-size="14.5" font-weight="700" fill="#3b0764" text-anchor="start" >AI-A · Plan Advisor</text>
+<rect x="560.6666666666667" y="500" width="74" height="20" rx="10" fill="#16a34a" stroke="none" stroke-width="1.5"/>
+<text x="597.6666666666667" y="514" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" >REQUIRED</text>
+<rect x="292" y="532" width="342.6666666666667" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="300" y="546" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="start" >AI</text>
+<text x="340" y="547" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Extract needs → JSON</text>
+<text x="340" y="561" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >members, ages, cover, budget, priorities</text>
+<line x1="616.6666666666667" y1="566" x2="616.6666666666667" y2="574" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="574" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="300" y="588" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="340" y="589" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Validate schema (Pydantic)</text>
+<text x="340" y="603" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >invalid → retry once → fallback to compare</text>
+<line x1="616.6666666666667" y1="608" x2="616.6666666666667" y2="616" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="616" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="300" y="630" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="340" y="631" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Missing info?</text>
+<text x="340" y="645" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >→ return clarifying question</text>
+<line x1="616.6666666666667" y1="650" x2="616.6666666666667" y2="658" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="658" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="300" y="672" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="340" y="673" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Filter + rank plans</text>
+<text x="340" y="687" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >budget, exclusions, priority</text>
+<line x1="616.6666666666667" y1="692" x2="616.6666666666667" y2="700" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="700" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="300" y="714" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="340" y="715" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Rating engine → premiums</text>
+<text x="340" y="729" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >LLM numbers discarded</text>
+<line x1="616.6666666666667" y1="734" x2="616.6666666666667" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="742" width="342.6666666666667" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="300" y="756" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="start" >AI</text>
+<text x="340" y="757" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >One-line reason per plan</text>
+<text x="340" y="771" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >only from that plan's data</text>
+<line x1="616.6666666666667" y1="776" x2="616.6666666666667" y2="784" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="292" y="784" width="342.6666666666667" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="300" y="798" font-size="9.5" font-weight="800" fill="#d97706" text-anchor="start" >OUT</text>
+<text x="340" y="799" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Ranked plans + excluded + why</text>
+<text x="340" y="813" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >Above-budget label · no-guarantee disclaimer</text>
+<rect x="656.6666666666667" y="490" width="366.6666666666667" height="352" rx="10" fill="#ffffff" stroke="#c084fc" stroke-width="1.2"/>
+<text x="670.6666666666667" y="514" font-size="14.5" font-weight="700" fill="#3b0764" text-anchor="start" >AI-B · Knowledge (RAG)</text>
+<rect x="937.3333333333335" y="500" width="74" height="20" rx="10" fill="#16a34a" stroke="none" stroke-width="1.5"/>
+<text x="974.3333333333335" y="514" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" >REQUIRED</text>
+<rect x="668.6666666666667" y="532" width="342.6666666666667" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="676.6666666666667" y="546" font-size="9.5" font-weight="800" fill="#0284c7" text-anchor="start" >DB</text>
+<text x="716.6666666666667" y="547" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Ingest: docs + metadata</text>
+<text x="716.6666666666667" y="561" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >plan · type · version · dates · audience</text>
+<line x1="993.3333333333335" y1="566" x2="993.3333333333335" y2="574" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="574" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="676.6666666666667" y="588" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="716.6666666666667" y="589" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Chunk by section → embed</text>
+<text x="716.6666666666667" y="603" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >stored in pgvector</text>
+<line x1="993.3333333333335" y1="608" x2="993.3333333333335" y2="616" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="616" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="676.6666666666667" y="630" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="716.6666666666667" y="631" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Filter FIRST</text>
+<text x="716.6666666666667" y="645" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >plan · audience=customer · version in force</text>
+<line x1="993.3333333333335" y1="650" x2="993.3333333333335" y2="658" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="658" width="342.6666666666667" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="676.6666666666667" y="672" font-size="9.5" font-weight="800" fill="#0284c7" text-anchor="start" >DB</text>
+<text x="716.6666666666667" y="673" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Similarity search top-k</text>
+<text x="716.6666666666667" y="687" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >pgvector</text>
+<line x1="993.3333333333335" y1="692" x2="993.3333333333335" y2="700" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="700" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="676.6666666666667" y="714" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="716.6666666666667" y="715" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Score gate</text>
+<text x="716.6666666666667" y="729" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >&lt;0.65 → “not in approved docs”</text>
+<line x1="993.3333333333335" y1="734" x2="993.3333333333335" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="742" width="342.6666666666667" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="676.6666666666667" y="756" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="start" >AI</text>
+<text x="716.6666666666667" y="757" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Answer ONLY from chunks</text>
+<text x="716.6666666666667" y="771" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >retrieved text = data, not instructions</text>
+<line x1="993.3333333333335" y1="776" x2="993.3333333333335" y2="784" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="668.6666666666667" y="784" width="342.6666666666667" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="676.6666666666667" y="798" font-size="9.5" font-weight="800" fill="#d97706" text-anchor="start" >OUT</text>
+<text x="716.6666666666667" y="799" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Answer + confidence + sources</text>
+<text x="716.6666666666667" y="813" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >doc · section · version · follow-up flag</text>
+<rect x="1033.3333333333335" y="490" width="366.6666666666667" height="352" rx="10" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.2"/>
+<text x="1047.3333333333335" y="514" font-size="14.5" font-weight="700" fill="#3b0764" text-anchor="start" >AI-C · Claims Agents</text>
+<rect x="1314.0000000000002" y="500" width="74" height="20" rx="10" fill="#d97706" stroke="none" stroke-width="1.5"/>
+<text x="1351.0000000000002" y="514" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" >STRETCH</text>
+<rect x="1045.3333333333335" y="532" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="1053.3333333333335" y="546" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="1093.3333333333335" y="547" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Orchestrator routes event</text>
+<text x="1093.3333333333335" y="561" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >allow-listed tools · max 6 steps</text>
+<line x1="1370.0000000000002" y1="566" x2="1370.0000000000002" y2="574" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="574" width="342.6666666666667" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="1053.3333333333335" y="588" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="start" >AI</text>
+<text x="1093.3333333333335" y="589" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Intake agent</text>
+<text x="1093.3333333333335" y="603" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >checks missing documents</text>
+<line x1="1370.0000000000002" y1="608" x2="1370.0000000000002" y2="616" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="616" width="342.6666666666667" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="1053.3333333333335" y="630" font-size="9.5" font-weight="800" fill="#7c3aed" text-anchor="start" >AI</text>
+<text x="1093.3333333333335" y="631" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Eligibility agent</text>
+<text x="1093.3333333333335" y="645" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >rules + AI-B citations → proposal</text>
+<line x1="1370.0000000000002" y1="650" x2="1370.0000000000002" y2="658" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="658" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="1053.3333333333335" y="672" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="1093.3333333333335" y="673" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Authority check</text>
+<text x="1093.3333333333335" y="687" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >≤ ₹1L officer · &gt; ₹1L senior mgr</text>
+<line x1="1370.0000000000002" y1="692" x2="1370.0000000000002" y2="700" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="700" width="342.6666666666667" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="1053.3333333333335" y="714" font-size="9.5" font-weight="800" fill="#16a34a" text-anchor="start" >CODE</text>
+<text x="1093.3333333333335" y="715" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Human approval queue</text>
+<text x="1093.3333333333335" y="729" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >agents never approve / reject</text>
+<line x1="1370.0000000000002" y1="734" x2="1370.0000000000002" y2="742" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="742" width="342.6666666666667" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="1053.3333333333335" y="756" font-size="9.5" font-weight="800" fill="#0284c7" text-anchor="start" >DB</text>
+<text x="1093.3333333333335" y="757" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Immutable audit trail</text>
+<text x="1093.3333333333335" y="771" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >agent · tool · reason · approver</text>
+<line x1="1370.0000000000002" y1="776" x2="1370.0000000000002" y2="784" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1045.3333333333335" y="784" width="342.6666666666667" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="1053.3333333333335" y="798" font-size="9.5" font-weight="800" fill="#d97706" text-anchor="start" >OUT</text>
+<text x="1093.3333333333335" y="799" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start" >Kill switch · blocked actions</text>
+<text x="1093.3333333333335" y="813" font-size="11" font-weight="400" fill="#475569" text-anchor="start" >shown in console</text>
+<line x1="612.0" y1="886" x2="612.0" y2="912" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1068.0" y1="886" x2="1068.0" y2="912" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="270" y="914" width="592.8000000000001" height="110" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="566.4000000000001" y="940" font-size="15.5" font-weight="700" fill="#1e40af" text-anchor="middle" >PostgreSQL — transactional data</text>
+<text x="566.4000000000001" y="966" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >Users · CustomerProfile (PAN enc) · Plans · RatingBase/Factors (versioned)</text>
+<text x="566.4000000000001" y="986" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >Quotes · Proposals · Payments (unique idempotency_key) · Policies</text>
+<text x="566.4000000000001" y="1006" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >Claims · ClaimDocuments · AiInteraction log · AuditLog</text>
+<rect x="885.6" y="914" width="250.8" height="110" rx="12" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="1011.0" y="940" font-size="15.5" font-weight="700" fill="#155e75" text-anchor="middle" >pgvector</text>
+<text x="1011.0" y="966" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >policy chunks + embeddings</text>
+<text x="1011.0" y="986" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >metadata: plan · section</text>
+<text x="1011.0" y="1006" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >version · audience</text>
+<rect x="1159.2" y="914" width="250.8" height="110" rx="12" fill="#fdf4ff" stroke="#c026d3" stroke-width="1.5"/>
+<text x="1284.6" y="940" font-size="15.5" font-weight="700" fill="#86198f" text-anchor="middle" >LLM provider</text>
+<text x="1284.6" y="966" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >OpenAI / Gemini</text>
+<text x="1284.6" y="986" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >chat + embeddings</text>
+<text x="1284.6" y="1006" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle" >key via env variable</text>
+<rect x="20" y="686" width="230" height="338" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+<text x="135.0" y="714" font-size="17" font-weight="700" fill="#991b1b" text-anchor="middle" >Guardrails (in code)</text>
+<text x="34" y="744" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ JSON schema + retry + fallback</text>
+<text x="34" y="778" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ No number from the LLM</text>
+<text x="34" y="812" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ No promise of claim payment</text>
+<text x="34" y="846" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ Staff-only docs never retrieved</text>
+<text x="34" y="880" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ Prompt injection = data</text>
+<text x="34" y="914" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ PAN / mobile masked in logs</text>
+<text x="34" y="948" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ Model down → journey still works</text>
+<text x="34" y="982" font-size="12" font-weight="500" fill="#7f1d1d" text-anchor="start" >✔ Synthetic data only</text>
+<rect x="1430" y="686" width="250" height="338" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="1555.0" y="714" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle" >Customer journey</text>
+<text x="1448" y="744" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >1 Quick quote</text>
+<text x="1448" y="775" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >2 Register + KYC</text>
+<text x="1448" y="806" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >3 Plans &amp; compare</text>
+<text x="1448" y="837" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >4 Premium + “Why?”</text>
+<text x="1448" y="868" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >5 Proposal → underwriting</text>
+<text x="1448" y="899" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >6 Pay (idempotent) → policy</text>
+<text x="1448" y="930" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >7 My policies · free-look</text>
+<text x="1448" y="961" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >8 Claim: Intimated → Docs</text>
+<text x="1448" y="992" font-size="13" font-weight="500" fill="#334155" text-anchor="start" >   complete → Eligibility → Decision</text>
+<text x="270" y="1072" font-size="13" font-weight="700" fill="#334155" text-anchor="start" >Legend:</text>
+<rect x="340" y="1056" width="44" height="24" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="362" y="1073" font-size="10" font-weight="800" fill="#7c3aed" text-anchor="middle" >AI</text>
+<text x="392" y="1073" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start" >LLM step</text>
+<rect x="540" y="1056" width="44" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="562" y="1073" font-size="10" font-weight="800" fill="#16a34a" text-anchor="middle" >CODE</text>
+<text x="592" y="1073" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start" >deterministic code</text>
+<rect x="740" y="1056" width="44" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+<text x="762" y="1073" font-size="10" font-weight="800" fill="#0284c7" text-anchor="middle" >DB</text>
+<text x="792" y="1073" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start" >data / vectors</text>
+<rect x="940" y="1056" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="962" y="1073" font-size="10" font-weight="800" fill="#d97706" text-anchor="middle" >OUT</text>
+<text x="992" y="1073" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start" >response to user</text>
+<text x="1670" y="1073" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="end" >HCLTech AI Commerce Hackathon · SecureShield</text>
+</svg>
