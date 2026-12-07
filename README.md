@@ -146,6 +146,39 @@ In the UI: quick quote on the home page, then **Plans** (filter, sort, tick up t
 compare), **Compare**, and **View premium** (cover selector, add-ons, "Why this price?",
 Save quote). Choices are kept in `sessionStorage` while you move around, sign in or sign up.
 
+## Proposal and underwriting
+
+The proposal turns a saved quote into an application: a health declaration per member,
+the nominee, the communication address and two declarations. It can be saved and resumed
+(SS-D5). Submitting runs the rules in `backend/app/underwriting/engine.py` — a pure
+function, no model involved — and stores the result with the proposal in one transaction.
+
+| Rule | Check | Outcome |
+|------|-------|---------|
+| UW-1 | Adult entry age 18 to 65 | Outside: **Declined** |
+| UW-2 | Child entry age 91 days to 25 years | Outside: **Declined** |
+| UW-3 | Cancer, heart disease, kidney disease or HIV declared within the last 5 years | **Referred** |
+| UW-4 | Cover above INR 20 lakh | **Referred** (medical tests) |
+| UW-5 | Any other condition, for example hypertension | **Accepted**, standard waiting period, no loading |
+| UW-6 | A date of birth that contradicts the age the quote was priced on | **Referred** for re-rating |
+
+Declined outranks Referred, which outranks Accepted. Every rule that ran is shown to the
+customer, pass or fail, so they see what was checked. **Only an Accepted proposal can go
+to payment**; the API refuses the rest, not just the screen.
+
+| Endpoint | Who | What |
+|----------|-----|------|
+| `GET /api/underwriting/conditions` | anyone | The conditions the form offers |
+| `POST /api/customer/proposals` `{quote_ref}` | customer | Start, or resume, the draft for a quote |
+| `PATCH /api/customer/proposals/{no}` | customer | Save any part of the form |
+| `POST /api/customer/proposals/{no}/submit` | customer | Run underwriting and store the result |
+| `POST /api/customer/proposals/{no}/withdraw` | customer | Withdraw, freeing the quote for a new proposal |
+| `GET /api/staff/underwriting/referred` | underwriter | The referral queue (no PAN, no contact details) |
+| `POST /api/staff/underwriting/referred/{no}/decision` | underwriter | Accept or decline, with a note the customer sees |
+
+The people covered must match the quote, so the premium cannot drift. Cover starts the day
+after purchase, and entry ages are worked out on that date.
+
 ## Demo clock
 
 The brief's demo takes place on **25 Nov 2026** (the new policy starts 26 Nov 2026, the

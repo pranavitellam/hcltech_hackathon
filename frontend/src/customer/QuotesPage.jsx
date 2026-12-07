@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { api } from "../shared/api.js";
 import { RELATIONSHIP_LABEL, updateJourney, useJourney } from "../shared/journey.js";
 import { formatDate, inr, lakh } from "../shared/money.js";
@@ -14,6 +14,8 @@ function Validity({ q }) {
 export function QuoteDetailPage() {
   const { ref } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
   const [justSaved] = useState(Boolean(location.state?.justSaved));
   const [q, setQ] = useState(null);
   const [error, setError] = useState(null);
@@ -42,8 +44,22 @@ export function QuoteDetailPage() {
         <dt>Rating table</dt><dd>{q.rating_version}</dd>
       </dl>
       <div className="card"><Breakdown q={q} /></div>
-      <p className="muted small">Buying (proposal, health declaration and payment) arrives in the next steps.</p>
-      <Link to="/customer/quotes">← My quotes</Link>
+      <div className="row">
+        <button className="button" disabled={busy || q.expired} onClick={async () => {
+          setBusy(true);
+          setError(null);
+          try {
+            const p = await api("/api/customer/proposals", { method: "POST", body: { quote_ref: q.quote_ref } });
+            navigate(`/customer/proposals/${p.proposal_no}`);
+          } catch (e) {
+            setError(e.message);
+          } finally {
+            setBusy(false);
+          }
+        }}>{busy ? "Opening…" : "Buy this plan"}</button>
+        <span className="muted small">Next: health declaration, nominee and address.</span>
+      </div>
+      <p><Link to="/customer/quotes">← My quotes</Link></p>
     </>
   );
 }

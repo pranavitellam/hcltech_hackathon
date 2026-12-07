@@ -3,7 +3,7 @@ comes from here, so the demo can run as if it were 25 Nov 2026 (DEMO_TODAY)."""
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from app.core.config import get_settings
@@ -16,6 +16,12 @@ def today() -> date:
     if override:
         return date.fromisoformat(override)
     return datetime.now(IST).date()
+
+
+def inception_date() -> date:
+    """Cover starts the day after the purchase (the brief: bought 25 Nov, runs from 26 Nov).
+    Underwriting entry ages and the policy period both use this day."""
+    return today() + timedelta(days=1)
 
 
 def age_on(dob: date, on: date) -> int:

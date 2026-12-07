@@ -135,3 +135,20 @@ td.best { background: var(--success-bg); font-weight: 600; }
 @media (max-width: 800px) {
   .home { grid-template-columns: 1fr; }
 }
+
+/* --- Step 4: proposal and underwriting -------------------------------------- */
+.badge.danger { background: var(--danger-bg); color: var(--danger); }
+.field .label { font-weight: 600; margin-bottom: 4px; display: block; }
+.field input:disabled, .field select:disabled { background: #f1f3f6; color: var(--muted); }
+.uw { border-left: 4px solid var(--border); }
+.uw-accepted { border-left-color: var(--success); }
+.uw-referred { border-left-color: var(--warning); }
+.uw-declined { border-left-color: var(--danger); }
+.uw-line { margin: 8px 0 0; }
+.checks { list-style: none; padding: 0; margin: 12px 0 0; line-height: 1.7; }
+.checks li { padding-left: 24px; position: relative; }
+.checks li::before { position: absolute; left: 0; font-weight: 700; }
+.checks li.accepted::before { content: "\2713"; color: var(--success); }
+.checks li.referred::before { content: "!"; color: var(--warning); }
+.checks li.declined::before { content: "\2717"; color: var(--danger); }
+.checks .rule { color: var(--muted); font-size: 0.8rem; margin-right: 6px; }

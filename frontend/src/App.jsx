@@ -6,11 +6,14 @@ import RegisterPage from "./customer/RegisterPage.jsx";
 import CustomerLayout from "./customer/CustomerLayout.jsx";
 import AccountPage from "./customer/AccountPage.jsx";
 import QuotesPage, { QuoteDetailPage } from "./customer/QuotesPage.jsx";
+import ProposalsPage from "./customer/ProposalsPage.jsx";
+import ProposalPage from "./customer/ProposalPage.jsx";
 import QuickQuote from "./catalog/QuickQuote.jsx";
 import PlansPage from "./catalog/PlansPage.jsx";
 import ComparePage from "./catalog/ComparePage.jsx";
 import QuotePage from "./catalog/QuotePage.jsx";
-import StaffLayout from "./staff/StaffLayout.jsx";
+import StaffLayout, { StaffHome } from "./staff/StaffLayout.jsx";
+import ReferredPage from "./staff/ReferredPage.jsx";
 import AdminLayout from "./admin/AdminLayout.jsx";
 import UsersPage from "./admin/UsersPage.jsx";
 
@@ -78,9 +81,14 @@ export default function App() {
         <Route index element={<AccountPage />} />
         <Route path="quotes" element={<QuotesPage />} />
         <Route path="quotes/:ref" element={<QuoteDetailPage />} />
+        <Route path="proposals" element={<ProposalsPage />} />
+        <Route path="proposals/:no" element={<ProposalPage />} />
       </Route>
 
-      <Route path="/staff" element={<RequireRole roles={STAFF_ROLES}><StaffLayout /></RequireRole>} />
+      <Route path="/staff" element={<RequireRole roles={STAFF_ROLES}><StaffLayout /></RequireRole>}>
+        <Route index element={<StaffHome />} />
+        <Route path="referred" element={<RequireRole roles={["underwriter"]}><ReferredPage /></RequireRole>} />
+      </Route>
 
       <Route path="/admin" element={<RequireRole roles={["admin"]}><AdminLayout /></RequireRole>}>
         <Route index element={<UsersPage />} />

@@ -14,18 +14,19 @@ from app.auth.deps import require_roles
 from app.auth.schemas import STAFF_ROLES
 from app.catalog import routes as catalog_routes
 from app.pricing import routes as pricing_routes
+from app.underwriting import routes as uw_routes
 
 CUSTOMER_ROLES = ("customer",)
 ADMIN_ROLES = ("admin",)
 
-CUSTOMER_MODULES = [auth_routes.customer, pricing_routes.customer]
-STAFF_MODULES = [auth_routes.staff]
+CUSTOMER_MODULES = [auth_routes.customer, pricing_routes.customer, uw_routes.customer]
+STAFF_MODULES = [auth_routes.staff, uw_routes.staff]
 ADMIN_MODULES = [auth_routes.admin]
 
 
 def build_api_router() -> APIRouter:
     api = APIRouter()
-    for public_router in (auth_routes.public, catalog_routes.public, pricing_routes.public):
+    for public_router in (auth_routes.public, catalog_routes.public, pricing_routes.public, uw_routes.public):
         api.include_router(public_router)
 
     for prefix, roles, modules in (
