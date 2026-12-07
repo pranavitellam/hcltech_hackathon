@@ -13,7 +13,7 @@ Use Case 2, Insurance Marketplace. All data is synthetic.
 | 7 | Guardrails and fallbacks | Field allow-list, PII redaction in and out, JSON-schema validation with one retry, 8-second timeout, deterministic fallback. Every call logged to `ai_interaction` with masked input |
 | 8 | Audit trail | Hash-chained `audit_log`, append-only (the API role has no UPDATE/DELETE/TRUNCATE). Admin → Audit trail → **Verify the chain** |
 | 9 | AI usage log | `docs/AI_USAGE_LOG.md` |
-| 10 | Automated tests | `backend/tests/` — premium calculation, underwriting rules, claim eligibility, payment idempotency, the AI response schema, and validation/error messages. See the README for how to run them |
+| 10 | Automated tests | `backend/tests/` — **211 tests, all passing**: premium calculation, underwriting rules, claim eligibility, payment idempotency, the AI response schema, retrieval and version freezing, and validation/error messages. See the README for how to run them |
 | 11 | Agent audit log | AI-C was not built (stretch). The audit trail and the underwriter's referral queue show the approval route |
 | 12 | Demo script | `docs/DEMO_SCRIPT.md` — five minutes, follows section 3.11, names who presents each part |
 | 13 | Clean repository | No secrets (`.env` is git-ignored; `.env.example` holds placeholders only), no real personal data, no third-party product code |
@@ -34,6 +34,11 @@ Use Case 2, Insurance Marketplace. All data is synthetic.
 
 - **AI-C (claims agents)** was not built; it is the brief's stretch goal.
 - **Motor insurance (SS-B6)** was not built; it is a "could".
+- The **knowledge documents must be ingested once** before the AI-B demo:
+  `cd backend; python ../db/knowledge/ingest.py`. It is idempotent.
+- With no OpenAI key the AI features answer from their deterministic fallbacks. That is by
+  design and the demo works that way, but set `OPENAI_API_KEY` and `AI_ENABLED=true` to
+  show the model path.
 - `docker compose` has not been run on this machine (no Docker here). The app was
   developed and tested against a local PostgreSQL 16 with pgvector, which is what the
   compose file provides. **Run it once on a machine with Docker before the demo.**
