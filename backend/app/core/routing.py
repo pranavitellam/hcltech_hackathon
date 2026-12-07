@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends
 
 from app.auth import routes as auth_routes
 from app.auth.deps import require_roles
+from app.audit import routes as audit_routes
 from app.auth.schemas import STAFF_ROLES
 from app.catalog import routes as catalog_routes
 from app.pricing import routes as pricing_routes
@@ -21,7 +22,7 @@ ADMIN_ROLES = ("admin",)
 
 CUSTOMER_MODULES = [auth_routes.customer, pricing_routes.customer, uw_routes.customer]
 STAFF_MODULES = [auth_routes.staff, uw_routes.staff]
-ADMIN_MODULES = [auth_routes.admin]
+ADMIN_MODULES = [auth_routes.admin, audit_routes.admin]
 
 
 def build_api_router() -> APIRouter:

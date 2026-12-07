@@ -16,6 +16,7 @@ import StaffLayout, { StaffHome } from "./staff/StaffLayout.jsx";
 import ReferredPage from "./staff/ReferredPage.jsx";
 import AdminLayout from "./admin/AdminLayout.jsx";
 import UsersPage from "./admin/UsersPage.jsx";
+import AuditPage from "./admin/AuditPage.jsx";
 
 const STAFF_ROLES = ["claims_officer", "senior_claims_manager", "underwriter"];
 
@@ -92,6 +93,7 @@ export default function App() {
 
       <Route path="/admin" element={<RequireRole roles={["admin"]}><AdminLayout /></RequireRole>}>
         <Route index element={<UsersPage />} />
+        <Route path="audit" element={<AuditPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
