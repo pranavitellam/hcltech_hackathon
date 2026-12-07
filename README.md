@@ -1,1 +1,186 @@
-#hcltech_hackathon 
+# SecureShield
+
+Health-insurance marketplace for the HCLTech AI Commerce Hackathon, Use Case 2.
+Quote, compare, buy, manage policies and claims, with two AI assistants (plan advisor
+AI-A, knowledge assistant AI-B) and optional claims agents (AI-C).
+
+All plans, insurers, people and policy terms are fictional and synthetic.
+
+## Stack
+
+| Layer    | Technology |
+|----------|------------|
+| Frontend | React 19 + Vite, one app with three role layouts (customer, staff, admin) |
+| Backend  | FastAPI on Python 3.12 |
+| Database | PostgreSQL 16 + pgvector (`pgvector/pgvector:0.8.0-pg16`) |
+| AI       | OpenAI chat model and `text-embedding-3-small` (1536 dimensions), called only from `backend/app/ai_gateway` |
+
+## Run it
+
+Prerequisites: Docker Desktop (with Compose v2). Python is only needed to generate secrets.
+
+### 1. Create `.env`
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Fill in `POSTGRES_PASSWORD`, `APP_DB_PASSWORD`, `PAN_ENCRYPTION_KEY`, `PAN_HMAC_KEY`,
+`JWT_SECRET` and (for the AI steps) `OPENAI_API_KEY`. Generate the keys with:
+
+```powershell
+python -c "from cryptography.fernet import Fernet; print('PAN_ENCRYPTION_KEY=' + Fernet.generate_key().decode())"
+```
+
+```powershell
+python -c "import secrets; print('PAN_HMAC_KEY=' + secrets.token_urlsafe(48)); print('JWT_SECRET=' + secrets.token_urlsafe(48))"
+```
+
+If you change `APP_DB_PASSWORD` in `DATABASE_URL`, keep the two values the same.
+
+### 2. Start the database and API
+
+```powershell
+docker compose up --build -d
+```
+
+The backend container applies `backend/migrations/*.sql` on start, then serves on port 8000.
+
+### 3. Load the demo data
+
+```powershell
+docker compose exec backend python db/seed/seed.py
+```
+
+Re-run it any time to reset everything to the demo state. Use `--live-claim` to leave
+out claim CL-26-0388 so you can raise it live in acceptance scenario 12 (the next claim
+number allocated is then CL-26-0388).
+
+### 4. Check it is up
+
+```powershell
+Invoke-RestMethod http://localhost:8000/health
+```
+
+Expected: `status: ok`, `database: ok`, a `pgvector` version, `active_plans: 4` and
+`business_date: 2026-11-25`. API docs: http://localhost:8000/docs
+
+### 5. Open the app
+
+http://localhost:5173 (the `frontend` service runs Vite and proxies `/api` and `/health`
+to the backend, so the browser sees one origin and the refresh cookie just works).
+Change the port with `FRONTEND_PORT`.
+
+Without Docker: `uvicorn app.main:app --port 8000` in `backend/`, then `npm install` and
+`npm run dev` in `frontend/` (`API_PROXY_TARGET` defaults to http://localhost:8000).
+
+## Demo accounts
+
+All passwords are `Demo@1234`.
+
+| Role | Login | Notes |
+|------|-------|-------|
+| Customer | neha.kulkarni@example.com | Main demo user, born 14 Mar 1991, Pune 411013. Holds Care Plus POL-HF-25-001207 (renewal due in 49 days) |
+| Customer | priya.nair@example.com | Holds Family Shield POL-HF-25-003108, started 22 Oct 2025, so wording 2025.2 applies |
+| Claims officer | sunil.pawar@secureshield.example | Decides claims up to INR 1,00,000 |
+| Senior claims manager | rahul.verma@secureshield.example | Decides above INR 1,00,000; approves agent proposals |
+| Underwriter | meena.iyer@secureshield.example | Reviews referred proposals |
+| Admin | admin@secureshield.example | Plans, rating tables, knowledge documents |
+
+Staff accounts exist only through the seed script or the admin; public sign-up always
+creates a customer.
+
+## Sign-in and sessions
+
+| Endpoint | Who | What |
+|----------|-----|------|
+| `POST /api/auth/otp/send`, `/otp/verify` | anyone | Mobile OTP. Sandbox code is `MOCK_OTP_CODE` (default `123456`); `OTP_ADAPTER_MODE=fail` simulates an SMS outage |
+| `POST /api/auth/register` | anyone | Always creates a **customer**; a `role` field is rejected. KYC shows *Verified* when the mobile was OTP-verified, otherwise *Pending* |
+| `POST /api/auth/login` | anyone | Email or mobile + password. One generic error for every failure; 5 failures lock the account for 15 minutes |
+| `POST /api/auth/refresh`, `/logout` | cookie | Rotate or end the session |
+| `GET /api/customer/me`, `POST /api/customer/me/mobile/verify`, `PATCH /api/customer/me/preferences` | customer | Profile (PAN only as `pan_masked`) |
+| `GET /api/staff/me` | staff roles | |
+| `POST /api/admin/staff`, `GET /api/admin/users` | admin | Create staff accounts, list users |
+
+- **Access token:** JWT, 15 minutes, kept in memory only (never localStorage).
+- **Refresh token:** opaque, httpOnly cookie `ss_refresh` scoped to `/api/auth`, 7 days,
+  rotated on every refresh. Re-using a rotated token after `REFRESH_REUSE_GRACE_SECONDS`
+  revokes the whole session family (and its access tokens).
+- **Every request** re-reads role and status from the database, so a disabled user or a
+  revoked session stops working at once.
+- **PAN** is stored Fernet-encrypted plus an HMAC fingerprint for duplicate checks.
+- New `.env` settings: `FRONTEND_PORT`, `REFRESH_REUSE_GRACE_SECONDS`,
+  `LOGIN_MAX_FAILURES`, `LOGIN_LOCK_MINUTES`. The API refuses to start if
+  `JWT_SECRET` is shorter than 32 characters or the PAN keys are missing.
+
+## Demo clock
+
+The brief's demo takes place on **25 Nov 2026** (the new policy starts 26 Nov 2026, the
+Care Plus renewal is due in 49 days). `DEMO_TODAY=2026-11-25` in `.env` makes every
+date calculation use that day. Empty it to use the real date (Asia/Kolkata).
+
+## Tests
+
+Database tests reset a throwaway database with the seed, so they never use your demo
+database. With Docker running:
+
+```powershell
+docker compose exec db psql -U secureshield_owner -d secureshield -c "CREATE DATABASE secureshield_test"
+```
+
+```powershell
+docker compose exec -e TEST_MIGRATION_DATABASE_URL=postgresql://secureshield_owner:<POSTGRES_PASSWORD>@db:5432/secureshield_test -e TEST_DATABASE_URL=postgresql://secureshield_app:<APP_DB_PASSWORD>@db:5432/secureshield_test backend pytest -q
+```
+
+Replace the two `<...>` placeholders with the values from your `.env`.
+
+## Repository layout
+
+```
+backend/
+  app/
+    core/          config, database, business clock, migration runner, /health
+    auth/          sign-up, login, sessions, role guards                (step 2)
+    catalog/       plans and comparison                                 (step 3)
+    pricing/       the one quote() engine                               (step 3)
+    underwriting/  proposal rules                                       (step 4)
+    payments/      idempotent mock payment                              (step 5)
+    policies/      issue, list, cancel within free-look                 (step 5)
+    claims/        raise, upload, track, decide                         (step 6)
+    audit/         hash-chained audit log and verify endpoint           (step 7)
+    ai_gateway/    the only module that calls OpenAI                    (step 8)
+    knowledge/     document ingest, chunking, hybrid retrieval          (step 9)
+    assistant/     AI-B answers                                         (step 9)
+    advisor/       AI-A plan advisor                                    (step 10)
+    agents/        AI-C claims and renewal agents                       (step 11)
+    notifications/ in-app and mock email
+  migrations/      numbered SQL migrations (0001_init.sql = full schema)
+  tests/
+frontend/src/{customer,staff,admin,shared}
+db/
+  init/            first-start script that creates the app's database role
+  seed/            seed.py + data/*.json (all demo data, rating tables included)
+  knowledge/       approved knowledge documents for AI-B                (step 9)
+docs/              submission documents                                 (step 12)
+uploads/           claim files (not committed)
+```
+
+## Database notes
+
+- **Two roles.** Migrations and the seed run as the owner (`MIGRATION_DATABASE_URL`).
+  The API connects as `secureshield_app`, which has no UPDATE, DELETE or TRUNCATE on
+  `audit_log`.
+- **Money** is `NUMERIC(12,2)` everywhere; rating factors are `NUMERIC(6,4)`.
+- **Rating tables, add-ons, tax rate and discount** live in `db/seed/data/catalog.json`
+  and the `rating_*` and `addon` tables, never in code.
+- **Ownership.** Customer rows carry `customer_id`, and children reference their parent
+  by `(id, customer_id)`, so a claim can never point at another customer's policy.
+- **Wording versions.** `plan_wording` holds the rule-bearing versions per plan, and a
+  trigger allows only one version in force on any date. `policy.wording_version` is set
+  at issue, and a trigger stops it (or any other term) from changing later.
+- **Payments.** `idempotency_key` is claimed with an INSERT before charging; a partial
+  unique index allows only one successful payment per proposal.
+- **Audit log** is append-only and hash-chained (`prev_hash`, `row_hash` set by a BEFORE
+  INSERT trigger). `SELECT * FROM audit_log_verify()` walks the chain.
+- **Numbers.** `next_policy_no()` and `next_claim_no()` allocate POL-HF-26-004581 and
+  CL-26-0388 onwards, skipping numbers the seed already used.

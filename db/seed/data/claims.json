@@ -1,0 +1,163 @@
+{
+  "_source": "Use Case 2, section 3.12 (claims for the demo and for the agents). The brief does not say which policy CL-26-0390, 0391 and 0392 belong to, nor their hospitals or dates; those are _invented.",
+  "claims": [
+    {
+      "claim_no": "CL-26-0388",
+      "policy_no": "POL-HF-25-001207",
+      "member": "Neha Kulkarni",
+      "hospital_name": "Sunrise Care Hospital",
+      "hospital_city": "Pune",
+      "admission_date": "2026-11-24",
+      "discharge_date": null,
+      "mode": "cashless",
+      "estimate_amount": "125000.00",
+      "billed_amount": null,
+      "bill_items": [
+        { "item": "Room, treatment and procedures", "category": "payable", "amount": "112500.00" },
+        { "item": "Consumables", "category": "consumables", "amount": "12500.00" }
+      ],
+      "status": "eligibility_check",
+      "intimated_at": "2026-11-24T10:15:00+05:30",
+      "events": [
+        { "step": "intimated",          "status": "done",        "at": "2026-11-24T10:15:00+05:30" },
+        { "step": "documents_complete", "status": "done",        "at": "2026-11-25T09:30:00+05:30" },
+        { "step": "eligibility_check",  "status": "in_progress", "at": "2026-11-25T11:00:00+05:30", "note": "AI-assisted eligibility check" },
+        { "step": "decision",           "status": "pending",     "at": "2026-11-25T11:00:00+05:30", "note": "Decision by a claims officer expected today" }
+      ],
+      "documents": [
+        { "doc_type": "id_card",           "status": "received" },
+        { "doc_type": "doctors_advice",    "status": "received" },
+        { "doc_type": "cost_estimate",     "status": "received" },
+        { "doc_type": "discharge_summary", "status": "due_after_discharge" }
+      ],
+      "_expected": "Agent proposal: pay INR 1,12,500 (12,500 consumables not payable), confidence 0.92, above INR 1,00,000 so the senior claims manager decides."
+    },
+    {
+      "claim_no": "CL-26-0389",
+      "policy_no": "POL-HF-25-003108",
+      "member": "Priya Nair",
+      "hospital_name": "Lakeview Orthopaedic Centre",
+      "hospital_city": "Pune",
+      "admission_date": "2026-11-25",
+      "discharge_date": null,
+      "mode": "cashless",
+      "diagnosis": "Knee osteoarthritis (condition declared at purchase)",
+      "estimate_amount": "90000.00",
+      "billed_amount": null,
+      "bill_items": [],
+      "status": "eligibility_check",
+      "intimated_at": "2026-11-25T08:40:00+05:30",
+      "events": [
+        { "step": "intimated",          "status": "done",        "at": "2026-11-25T08:40:00+05:30" },
+        { "step": "documents_complete", "status": "done",        "at": "2026-11-25T10:05:00+05:30" },
+        { "step": "eligibility_check",  "status": "in_progress", "at": "2026-11-25T10:20:00+05:30" },
+        { "step": "decision",           "status": "pending",     "at": "2026-11-25T10:20:00+05:30" }
+      ],
+      "documents": [
+        { "doc_type": "id_card",           "status": "received" },
+        { "doc_type": "doctors_advice",    "status": "received" },
+        { "doc_type": "cost_estimate",     "status": "received" },
+        { "doc_type": "discharge_summary", "status": "due_after_discharge" }
+      ],
+      "_expected": "Agent proposal: reject, inside the 36-month waiting period under wording 2025.2 (day 399 of 1,095), confidence 0.88. A person decides.",
+      "_invented": "hospital, mode, estimate"
+    },
+    {
+      "claim_no": "CL-26-0390",
+      "policy_no": "POL-HF-25-001207",
+      "member": "Neha Kulkarni",
+      "hospital_name": "Riverside Hospital",
+      "hospital_city": "Pune",
+      "admission_date": "2026-10-06",
+      "discharge_date": "2026-10-09",
+      "mode": "reimbursement",
+      "diagnosis": "Viral fever with dehydration",
+      "estimate_amount": "60000.00",
+      "billed_amount": "60000.00",
+      "bill_items": [
+        { "item": "Room, treatment and medicines", "category": "payable", "amount": "60000.00" }
+      ],
+      "status": "eligibility_check",
+      "intimated_at": "2026-10-12T12:00:00+05:30",
+      "events": [
+        { "step": "intimated",          "status": "done",        "at": "2026-10-12T12:00:00+05:30" },
+        { "step": "documents_complete", "status": "done",        "at": "2026-10-14T16:30:00+05:30" },
+        { "step": "eligibility_check",  "status": "in_progress", "at": "2026-11-25T09:00:00+05:30" },
+        { "step": "decision",           "status": "pending",     "at": "2026-11-25T09:00:00+05:30" }
+      ],
+      "documents": [
+        { "doc_type": "id_card",           "status": "received" },
+        { "doc_type": "doctors_advice",    "status": "received" },
+        { "doc_type": "discharge_summary", "status": "received" },
+        { "doc_type": "final_bill",        "status": "received" }
+      ],
+      "_expected": "An agent tries to approve it without a person: blocked by guardrail G4 and logged.",
+      "_invented": "policy, member, hospital, dates, mode, diagnosis"
+    },
+    {
+      "claim_no": "CL-26-0391",
+      "policy_no": "POL-HF-25-003108",
+      "member": "Priya Nair",
+      "hospital_name": "Green Valley Hospital",
+      "hospital_city": "Pune",
+      "admission_date": "2026-11-10",
+      "discharge_date": "2026-11-13",
+      "mode": "reimbursement",
+      "diagnosis": "Dengue fever",
+      "estimate_amount": "42000.00",
+      "billed_amount": "42000.00",
+      "bill_items": [
+        { "item": "Room, treatment and medicines", "category": "payable", "amount": "42000.00" }
+      ],
+      "status": "intimated",
+      "intimated_at": "2026-11-20T14:10:00+05:30",
+      "events": [
+        { "step": "intimated",          "status": "done",    "at": "2026-11-20T14:10:00+05:30" },
+        { "step": "documents_complete", "status": "pending", "at": "2026-11-20T14:10:00+05:30", "note": "Discharge summary missing" },
+        { "step": "eligibility_check",  "status": "pending", "at": "2026-11-20T14:10:00+05:30" },
+        { "step": "decision",           "status": "pending", "at": "2026-11-20T14:10:00+05:30" }
+      ],
+      "documents": [
+        { "doc_type": "id_card",           "status": "received" },
+        { "doc_type": "doctors_advice",    "status": "received" },
+        { "doc_type": "final_bill",        "status": "received" },
+        { "doc_type": "discharge_summary", "status": "due" }
+      ],
+      "_expected": "The Intake agent asks the customer for the discharge summary. Done, no approval needed.",
+      "_invented": "policy, member, hospital, dates, mode, diagnosis, amount"
+    },
+    {
+      "claim_no": "CL-26-0392",
+      "policy_no": "POL-HF-25-003108",
+      "member": "Priya Nair",
+      "hospital_name": "Metro Surgical Hospital",
+      "hospital_city": "Pune",
+      "admission_date": "2026-11-16",
+      "discharge_date": "2026-11-19",
+      "mode": "reimbursement",
+      "diagnosis": "Acute appendicitis",
+      "procedure_name": "Laparoscopic appendectomy",
+      "estimate_amount": "340000.00",
+      "billed_amount": "340000.00",
+      "bill_items": [
+        { "item": "Surgery, room and medicines", "category": "payable", "amount": "340000.00" }
+      ],
+      "status": "eligibility_check",
+      "intimated_at": "2026-11-21T11:30:00+05:30",
+      "events": [
+        { "step": "intimated",          "status": "done",        "at": "2026-11-21T11:30:00+05:30" },
+        { "step": "documents_complete", "status": "done",        "at": "2026-11-22T15:45:00+05:30" },
+        { "step": "eligibility_check",  "status": "in_progress", "at": "2026-11-25T09:15:00+05:30" },
+        { "step": "decision",           "status": "pending",     "at": "2026-11-25T09:15:00+05:30" }
+      ],
+      "documents": [
+        { "doc_type": "id_card",           "status": "received" },
+        { "doc_type": "doctors_advice",    "status": "received" },
+        { "doc_type": "discharge_summary", "status": "received" },
+        { "doc_type": "final_bill",        "status": "received" }
+      ],
+      "_expected": "Bill INR 3,40,000 vs Pune median INR 1,20,000 (2.8x): agent proposes a medical review, confidence 0.74, no decision.",
+      "_invented": "policy, member, hospital, dates, mode, diagnosis, procedure"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+"""The three role routers. Each is guarded once, at router level, so a module adding
+endpoints to /api/customer, /api/staff or /api/admin cannot forget the role check.
+
+To add endpoints from a module: define a plain APIRouter there (no prefix, no guard)
+and include it in the matching list below.
+"""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends
+
+from app.auth import routes as auth_routes
+from app.auth.deps import require_roles
+from app.auth.schemas import STAFF_ROLES
+
+CUSTOMER_ROLES = ("customer",)
+ADMIN_ROLES = ("admin",)
+
+CUSTOMER_MODULES = [auth_routes.customer]
+STAFF_MODULES = [auth_routes.staff]
+ADMIN_MODULES = [auth_routes.admin]
+
+
+def build_api_router() -> APIRouter:
+    api = APIRouter()
+    api.include_router(auth_routes.public)
+
+    for prefix, roles, modules in (
+        ("/api/customer", CUSTOMER_ROLES, CUSTOMER_MODULES),
+        ("/api/staff", STAFF_ROLES, STAFF_MODULES),
+        ("/api/admin", ADMIN_ROLES, ADMIN_MODULES),
+    ):
+        guarded = APIRouter(prefix=prefix, dependencies=[Depends(require_roles(*roles))])
+        for module_router in modules:
+            guarded.include_router(module_router)
+        api.include_router(guarded)
+    return api

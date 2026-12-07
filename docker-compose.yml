@@ -1,0 +1,66 @@
+name: secureshield
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-secureshield}
+      POSTGRES_USER: ${POSTGRES_USER:-secureshield_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      # Read by db/init/01-app-role.sh to create the least-privilege app login.
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      # The API connects as the app role (no UPDATE/DELETE on audit_log).
+      DATABASE_URL: postgresql://secureshield_app:${APP_DB_PASSWORD}@db:5432/${POSTGRES_DB:-secureshield}
+      # Migrations and the seed reset run as the owner role.
+      MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER:-secureshield_owner}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-secureshield}
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/migrations:/app/migrations
+      - ./db:/app/db
+      - ./uploads:/app/uploads
+    command: >
+      sh -c "python -m app.core.migrate &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    environment:
+      # Vite proxies /api and /health here, so the browser sees a single origin.
+      API_PROXY_TARGET: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+
+volumes:
+  pgdata:
+  frontend_node_modules:

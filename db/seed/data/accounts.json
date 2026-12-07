@@ -1,0 +1,44 @@
+{
+  "_source": "Use Case 2, section 3.12 (demo accounts). All data is synthetic. Values marked _invented are not in the brief.",
+  "password": "Demo@1234",
+  "customers": [
+    {
+      "email": "neha.kulkarni@example.com",
+      "mobile": "9876500001",
+      "full_name": "Neha Kulkarni",
+      "dob": "1991-03-14",
+      "pan": "AQWPK4821M",
+      "pin_code": "411013",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "address_line1": "Flat 12, Magarpatta Road, Hadapsar",
+      "kyc_status": "verified",
+      "renewal_reminders_opt_in": true,
+      "_invented": "mobile, PAN, street address"
+    },
+    {
+      "email": "priya.nair@example.com",
+      "mobile": "9876500002",
+      "full_name": "Priya Nair",
+      "dob": "1988-06-02",
+      "pan": "BXRPN7314D",
+      "pin_code": "411038",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "address_line1": "House 4, Karve Road, Kothrud",
+      "kyc_status": "verified",
+      "renewal_reminders_opt_in": true,
+      "_invented": "mobile, PAN, date of birth, city, address (the brief gives only her policy)"
+    }
+  ],
+  "staff": [
+    { "email": "sunil.pawar@secureshield.example", "display_name": "Sunil Pawar", "role": "claims_officer",
+      "_note": "Authority up to INR 1,00,000" },
+    { "email": "rahul.verma@secureshield.example", "display_name": "Rahul Verma", "role": "senior_claims_manager",
+      "_note": "Decides above INR 1,00,000; approves agent proposals" },
+    { "email": "meena.iyer@secureshield.example", "display_name": "Meena Iyer", "role": "underwriter",
+      "_note": "Reviews referred proposals" },
+    { "email": "admin@secureshield.example", "display_name": "SecureShield Admin", "role": "admin",
+      "_note": "Plans, rating tables and knowledge documents" }
+  ]
+}

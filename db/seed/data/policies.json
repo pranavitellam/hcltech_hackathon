@@ -1,0 +1,43 @@
+{
+  "_source": "Use Case 2, section 3.12. Premiums are derived from the seeded rating tables with the same formula as the engine (see _premium); step 3 tests re-check them against quote().",
+  "policies": [
+    {
+      "policy_no": "POL-HF-25-001207",
+      "customer": "neha.kulkarni@example.com",
+      "plan": "OR-CP",
+      "sum_insured": "1000000.00",
+      "inception_date": "2025-01-14",
+      "start_date": "2026-01-14",
+      "end_date": "2027-01-13",
+      "free_look_end": "2025-02-12",
+      "wording_version": "2025.1",
+      "premium_paid": "11077.00",
+      "_premium": "Individual (1A, 1.00), Neha 34 on 14 Jan 2026 (31-35, 1.10): 10,600 x 1.00 x 1.10 = 11,660; 5% discount 583; total 11,077",
+      "nominee": { "name": "Aditya Kulkarni", "relationship": "spouse", "share": "100" },
+      "members": [
+        { "name": "Neha Kulkarni", "dob": "1991-03-14", "relationship": "self", "declared_conditions": [] }
+      ],
+      "_note": "Customer since 14 Jan 2025 (inception); current term 14 Jan 2026 to 13 Jan 2027, so renewal is due in 49 days on 25 Nov 2026. On 24 Nov 2026 cover has run 679 days."
+    },
+    {
+      "policy_no": "POL-HF-25-003108",
+      "customer": "priya.nair@example.com",
+      "plan": "BG-FS",
+      "sum_insured": "1000000.00",
+      "inception_date": "2025-10-22",
+      "start_date": "2026-10-22",
+      "end_date": "2027-10-21",
+      "free_look_end": "2025-11-20",
+      "wording_version": "2025.2",
+      "premium_paid": "14012.00",
+      "_premium": "Individual (1A, 1.00), Priya 38 on 22 Oct 2026 (36-40, 1.25): 11,800 x 1.00 x 1.25 = 14,750; 5% discount 737.50 -> 738 (half up); total 14,012",
+      "nominee": { "name": "Rohan Nair", "relationship": "spouse", "share": "100" },
+      "members": [
+        { "name": "Priya Nair", "dob": "1988-06-02", "relationship": "self",
+          "declared_conditions": [ { "condition": "Knee osteoarthritis", "since": "2024" } ] }
+      ],
+      "_note": "Started 22 Oct 2025, so wording 2025.2 is frozen on the policy; renewed for 22 Oct 2026 to 21 Oct 2027 so it is in force for claim CL-26-0389 (25 Nov 2026 is day 399 of the 1,095-day waiting period).",
+      "_invented": "sum insured, renewal term dates, premium inputs, nominee, the condition's name and year"
+    }
+  ]
+}

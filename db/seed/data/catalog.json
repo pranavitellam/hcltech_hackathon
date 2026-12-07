@@ -1,0 +1,126 @@
+{
+  "_source": "Use Case 2, section 3.12 (plan catalogue, rating tables, add-ons). Values marked _invented are not in the brief.",
+  "insurers": [
+    { "code": "OR", "name": "Orion Insurance" },
+    { "code": "BG", "name": "Bluecrest General" },
+    { "code": "HL", "name": "Harbor Life" }
+  ],
+  "plans": [
+    {
+      "code": "OR-CB", "short_code": "CB", "insurer": "OR", "product_line": "health",
+      "name": "Care Basic",
+      "room_rent_rule": "Up to INR 5,000 a day",
+      "copay_pct": "10", "ped_waiting_months": 36,
+      "restoration": "None",
+      "maternity_cover": "Not covered", "maternity_covered": false,
+      "cashless_hospitals": 6200, "claim_settlement_ratio": "94",
+      "is_popular": false, "display_order": 1
+    },
+    {
+      "code": "OR-CP", "short_code": "CP", "insurer": "OR", "product_line": "health",
+      "name": "Care Plus",
+      "room_rent_rule": "Single private room",
+      "copay_pct": "0", "ped_waiting_months": 36,
+      "restoration": "Once a year",
+      "maternity_cover": "Not covered", "maternity_covered": false,
+      "cashless_hospitals": 6200, "claim_settlement_ratio": "94",
+      "is_popular": false, "display_order": 2
+    },
+    {
+      "code": "BG-FS", "short_code": "FS", "insurer": "BG", "product_line": "health",
+      "name": "Family Shield",
+      "room_rent_rule": "Any room",
+      "copay_pct": "0", "ped_waiting_months": 24,
+      "restoration": "Once a year",
+      "maternity_cover": "Not covered", "maternity_covered": false,
+      "cashless_hospitals": 9800, "claim_settlement_ratio": "96",
+      "is_popular": true, "display_order": 3
+    },
+    {
+      "code": "HL-PH", "short_code": "PH", "insurer": "HL", "product_line": "health",
+      "name": "Premier Health",
+      "room_rent_rule": "Any room",
+      "copay_pct": "0", "ped_waiting_months": 12,
+      "restoration": "Unlimited",
+      "maternity_cover": "After 2 years, up to INR 50,000", "maternity_covered": true,
+      "cashless_hospitals": 11500, "claim_settlement_ratio": "97",
+      "is_popular": false, "display_order": 4
+    }
+  ],
+  "plan_wordings": [
+    { "plan": "BG-FS", "version": "2025.2", "effective_from": "2025-04-01", "effective_to": "2026-03-31",
+      "ped_waiting_months": 36, "initial_waiting_days": 30, "non_payable_items": ["consumables"],
+      "_invented": "effective_from (brief gives only 'superseded 31 Mar 2026'); non_payable_items" },
+    { "plan": "BG-FS", "version": "2026.1", "effective_from": "2026-04-01", "effective_to": null,
+      "ped_waiting_months": 24, "initial_waiting_days": 30, "non_payable_items": ["consumables"],
+      "_invented": "non_payable_items" },
+    { "plan": "OR-CP", "version": "2025.1", "effective_from": "2025-01-01", "effective_to": null,
+      "ped_waiting_months": 36, "initial_waiting_days": 30, "non_payable_items": ["consumables"] },
+    { "plan": "OR-CB", "version": "2025.1", "effective_from": "2025-01-01", "effective_to": null,
+      "ped_waiting_months": 36, "initial_waiting_days": 30, "non_payable_items": ["consumables"],
+      "_invented": "no Care Basic wording in the brief; version and dates invented" },
+    { "plan": "HL-PH", "version": "2025.1", "effective_from": "2025-01-01", "effective_to": null,
+      "ped_waiting_months": 12, "initial_waiting_days": 30, "non_payable_items": ["consumables"],
+      "_invented": "no Premier Health wording in the brief; version and dates invented" }
+  ],
+  "rating_version": {
+    "version": "2026.1",
+    "online_discount_pct": "0.0500",
+    "tax_rate": "0.0000",
+    "quote_validity_days": 7,
+    "max_rated_sum_insured": "2000000.00",
+    "effective_from": "2025-01-01",
+    "_invented": "version label and effective_from"
+  },
+  "rating_base": [
+    { "plan": "OR-CB", "sum_insured": "500000.00",  "base_premium": "5600.00" },
+    { "plan": "OR-CB", "sum_insured": "1000000.00", "base_premium": "8200.00" },
+    { "plan": "OR-CB", "sum_insured": "2000000.00", "base_premium": "11400.00" },
+    { "plan": "OR-CP", "sum_insured": "500000.00",  "base_premium": "7400.00" },
+    { "plan": "OR-CP", "sum_insured": "1000000.00", "base_premium": "10600.00" },
+    { "plan": "OR-CP", "sum_insured": "2000000.00", "base_premium": "14800.00" },
+    { "plan": "BG-FS", "sum_insured": "500000.00",  "base_premium": "8300.00" },
+    { "plan": "BG-FS", "sum_insured": "1000000.00", "base_premium": "11800.00" },
+    { "plan": "BG-FS", "sum_insured": "2000000.00", "base_premium": "16500.00" },
+    { "plan": "HL-PH", "sum_insured": "1000000.00", "base_premium": "15400.00" },
+    { "plan": "HL-PH", "sum_insured": "2000000.00", "base_premium": "21600.00" }
+  ],
+  "family_factors": [
+    { "key": "1A",   "label": "1 adult",                 "adults": 1, "children": 0, "value": "1.0000" },
+    { "key": "2A",   "label": "2 adults",                "adults": 2, "children": 0, "value": "1.5500" },
+    { "key": "2A1C", "label": "2 adults and 1 child",    "adults": 2, "children": 1, "value": "1.6500" },
+    { "key": "2A2C", "label": "2 adults and 2 children", "adults": 2, "children": 2, "value": "1.7500" }
+  ],
+  "age_band_factors": [
+    { "key": "0-30",  "label": "Up to 30", "min_age": 0,  "max_age": 30, "value": "1.0000" },
+    { "key": "31-35", "label": "31 to 35", "min_age": 31, "max_age": 35, "value": "1.1000" },
+    { "key": "36-40", "label": "36 to 40", "min_age": 36, "max_age": 40, "value": "1.2500" },
+    { "key": "41-45", "label": "41 to 45", "min_age": 41, "max_age": 45, "value": "1.4500" },
+    { "key": "46-50", "label": "46 to 50", "min_age": 46, "max_age": 50, "value": "1.7500" }
+  ],
+  "addons": [
+    { "code": "CRITICAL_ILLNESS",   "name": "Critical illness cover",   "price": "2300.00" },
+    { "code": "PERSONAL_ACCIDENT",  "name": "Personal accident cover",  "price": "650.00" },
+    { "code": "OPD",                "name": "Outpatient (OPD) cover",   "price": "1400.00" }
+  ],
+  "claim_authority": [
+    { "role": "claims_officer",        "max_claim_amount": "100000.00" },
+    { "role": "senior_claims_manager", "max_claim_amount": null }
+  ],
+  "pin_regions": [
+    { "prefix": "411", "city": "Pune",      "state": "Maharashtra" },
+    { "prefix": "400", "city": "Mumbai",    "state": "Maharashtra" },
+    { "prefix": "110", "city": "Delhi",     "state": "Delhi" },
+    { "prefix": "560", "city": "Bengaluru", "state": "Karnataka" },
+    { "prefix": "600", "city": "Chennai",   "state": "Tamil Nadu" },
+    { "prefix": "500", "city": "Hyderabad", "state": "Telangana" },
+    { "prefix": "700", "city": "Kolkata",   "state": "West Bengal" },
+    { "prefix": "380", "city": "Ahmedabad", "state": "Gujarat" },
+    { "prefix": "302", "city": "Jaipur",    "state": "Rajasthan" },
+    { "prefix": "226", "city": "Lucknow",   "state": "Uttar Pradesh" }
+  ],
+  "procedure_benchmarks": [
+    { "procedure_name": "Laparoscopic appendectomy", "city": "Pune", "median_amount": "120000.00",
+      "_invented": "procedure name; the brief gives only the Pune median of INR 1,20,000" }
+  ]
+}
