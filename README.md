@@ -179,6 +179,89 @@ to payment**; the API refuses the rest, not just the screen.
 The people covered must match the quote, so the premium cannot drift. Cover starts the day
 after purchase, and entry ages are worked out on that date.
 
+## Payment and the policy
+
+Payment is the only step that can issue a policy, and it is written to survive a double
+click, a refresh or a flaky network.
+
+- The browser sends an **`Idempotency-Key`** header. The server claims that key with a
+  unique insert *before* it charges anything. A replay of a completed key returns the
+  original result (one payment row, one policy); the same key with a different body is
+  refused with `idempotency_conflict`; a key still in flight gets `payment_in_progress`.
+- The charge, the policy, the audit rows and the notification all happen in **one
+  transaction**. A decline (`PAYMENT_ADAPTER_MODE=fail`) writes the failed attempt and its
+  audit row, leaves the proposal payable, and the screen retries with a fresh key.
+- The policy freezes `wording_version` at issue, so later wording changes cannot alter a
+  policy already sold. A database trigger enforces it.
+- Only an **Accepted** proposal can be paid; Referred and Declined are refused by the API.
+
+| Endpoint | Who | What |
+|----------|-----|------|
+| `POST /api/customer/payments` | customer | Pay for an accepted proposal and issue the policy (needs `Idempotency-Key`) |
+| `GET /api/customer/policies[/{policy_no}]` | customer | The policies you own, with the certificate detail |
+| `POST /api/customer/policies/{policy_no}/cancel` | customer | Free-look cancellation with the refund |
+| `GET /api/payments/sandbox` | anyone | The sandbox banner text and test payer details |
+
+The demo buys Family Shield at 10 lakh with critical illness and personal accident for
+**INR 23,296.00**, issuing **POL-HF-26-004581**, 26 Nov 2026 to 25 Nov 2027, free-look
+until 25 Dec 2026 (30 days counted from the start date inclusive).
+
+## The AI gateway
+
+`backend/app/ai_gateway/` is the **only** module allowed to call OpenAI. Every AI feature
+goes through `ask_model(...)`, which applies, in this order:
+
+1. a **field allow-list** per task — nothing outside it is ever sent;
+2. **redaction both ways** — PAN, Indian mobile, email and Aadhaar are masked on the way
+   out and on the way back (Aadhaar is matched before mobile so a 12-digit number is never
+   split);
+3. a hard **`AI_TIMEOUT_SECONDS` wall-clock timeout**;
+4. a **Pydantic schema check with exactly one retry**;
+5. a **deterministic fallback** if anything above fails.
+
+Every call writes one masked `ai_interactions` row — the task, the allow-listed field
+names, the sources, the confidence, the latency and the outcome (`ok`, `retried_ok`,
+`invalid`, `timeout`, `error`, `disabled`). With `AI_ENABLED=false` or no key, every
+feature still answers from its fallback, so the demo never depends on the network.
+
+## The policy assistant (AI-B)
+
+`POST /api/customer/assistant/ask` answers questions about **your own** policy wording.
+
+- **Filter first, search second.** The query is narrowed to the customer's plan, audience
+  and the `wording_version` frozen on their policy *before* any search runs.
+- **Hybrid retrieval**: Postgres full-text search (tsvector + GIN) and exact pgvector
+  cosine search, merged with Reciprocal Rank Fusion.
+- **Confidence**: above 0.80 HIGH, 0.65–0.80 MEDIUM, below that it says it could not find
+  the answer and flags a follow-up with a human instead of guessing.
+- Answers cite the document, section, version and effective date.
+- Priya's policy is pinned to wording **2025.2**, so she is told the 36-month waiting
+  period her policy actually carries, with a note that 2026.1 (24 months) is now current.
+- Document text is sanitised before it reaches the model and passed as delimited untrusted
+  data, so a document that tries to give instructions is ignored. There is a test for it.
+
+Admins load and re-index documents at `POST/GET /api/admin/knowledge/documents`. To load
+the four sample wordings:
+
+```powershell
+cd backend; python ../db/knowledge/ingest.py
+```
+
+## The plan advisor (AI-A)
+
+`POST /api/advisor/ask` (also available signed in at `/api/customer/advisor/ask`) takes a
+sentence like *"I need coverage for my family of 4, parents are 60+, budget around 20,000
+per year"* and returns ranked plans.
+
+**The model never prices anything.** It is asked for one thing only — the need, as JSON
+(members, cover, budget, priorities) — and the schema drops any price-shaped key it tries
+to return. Filtering, ranking, every rupee and every reason come from
+`catalog.service` and `pricing.engine`. A plan over budget is shown as *Above budget* with
+the shortfall, and an excluded plan says why (for example a 10% co-payment, or a 3-year
+waiting period). With `AI_ENABLED=false` or no API key the advisor falls back to a
+deterministic reader, so the demo works offline. Every ask writes a masked
+`ai_interactions` row and an `advisor.ask` audit entry.
+
 ## Claims
 
 | Endpoint | Who | What |
@@ -207,8 +290,9 @@ date calculation use that day. Empty it to use the real date (Asia/Kolkata).
 
 ## Tests
 
-Database tests reset a throwaway database with the seed, so they never use your demo
-database. With Docker running:
+The suite is 211 tests and must be run serially against one database (several pytest
+processes sharing a database deadlock each other). Database tests reset a throwaway
+database with the seed, so they never use your demo database. With Docker running:
 
 ```powershell
 docker compose exec db psql -U secureshield_owner -d secureshield -c "CREATE DATABASE secureshield_test"

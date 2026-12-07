@@ -219,22 +219,34 @@ def _guarded_routes(app):
 
 
 def test_every_role_route_is_guarded(client, seeded_once):
+    # One sign-in per role. Several staff sign-ins, because /api/staff is guarded again
+    # inside the router: the claims queue is for claims staff, the referral queue for an
+    # underwriter. So a staff route only has to admit *some* staff role, not every one.
     tokens = {
         "customer": login(client, "neha.kulkarni@example.com").json()["access_token"],
-        "staff": login(client, "meena.iyer@secureshield.example").json()["access_token"],
+        "underwriter": login(client, "meena.iyer@secureshield.example").json()["access_token"],
+        "claims_officer": login(client, "sunil.pawar@secureshield.example").json()["access_token"],
+        "senior_claims_manager": login(client, "rahul.verma@secureshield.example").json()["access_token"],
         "admin": login(client, "admin@secureshield.example").json()["access_token"],
     }
-    allowed = {"/api/customer": "customer", "/api/staff": "staff", "/api/admin": "admin"}
+    allowed = {
+        "/api/customer": {"customer"},
+        "/api/staff": {"underwriter", "claims_officer", "senior_claims_manager"},
+        "/api/admin": {"admin"},
+    }
     routes = list(_guarded_routes(client.app))
     assert routes, "no role routes found"
     for prefix, method, path in routes:
         assert client.request(method, path).status_code == 401, (method, path)
+        admitted = []
         for who, token in tokens.items():
             code = client.request(method, path, headers=bearer(token)).status_code
-            if who == allowed[prefix]:
-                assert code != 403, (who, method, path)
+            if who in allowed[prefix]:
+                if code != 403:
+                    admitted.append(who)
             else:
                 assert code == 403, (who, method, path, code)
+        assert admitted, ("no role of the right kind may reach it", prefix, method, path)
 
 
 def test_customer_profile_shows_kyc_and_masked_pan(client, seeded_once):

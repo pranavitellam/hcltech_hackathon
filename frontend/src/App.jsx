@@ -12,6 +12,7 @@ import ClaimsPage, { ClaimDetailPage } from "./customer/ClaimsPage.jsx";
 import PaymentPage from "./customer/PaymentPage.jsx";
 import PoliciesPage, { PolicyDetailPage } from "./customer/PoliciesPage.jsx";
 import AdvisorPage from "./customer/AdvisorPage.jsx";
+import AssistantPage from "./customer/AssistantPage.jsx";
 import QuickQuote from "./catalog/QuickQuote.jsx";
 import PlansPage from "./catalog/PlansPage.jsx";
 import ComparePage from "./catalog/ComparePage.jsx";
@@ -95,6 +96,7 @@ export default function App() {
         <Route path="policies" element={<PoliciesPage />} />
         <Route path="policies/:policy_no" element={<PolicyDetailPage />} />
         <Route path="advisor" element={<AdvisorPage />} />
+        <Route path="assistant" element={<AssistantPage />} />
         <Route path="claims" element={<ClaimsPage />} />
         <Route path="claims/:no" element={<ClaimDetailPage />} />
       </Route>
