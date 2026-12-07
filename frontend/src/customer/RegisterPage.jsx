@@ -4,6 +4,7 @@ import { api } from "../shared/api.js";
 import { useAuth } from "../shared/auth.jsx";
 import Field, { Checkbox } from "../shared/Field.jsx";
 import { normaliseMobile, validateField, validateRegistration } from "../shared/validation.js";
+import { readJourney } from "../shared/journey.js";
 
 const EMPTY = {
   full_name: "", dob: "", mobile: "", email: "", pan: "", pin_code: "",
@@ -18,7 +19,11 @@ export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const formRef = useRef(null);
-  const [form, setForm] = useState(EMPTY);
+  // Prefill from the quick quote (mobile and PIN) when the visitor came from there.
+  const [form, setForm] = useState(() => {
+    const j = readJourney();
+    return { ...EMPTY, mobile: j.mobile || "", pin_code: j.pin || "" };
+  });
   const [errors, setErrors] = useState({});
   const [banner, setBanner] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -86,7 +91,9 @@ export default function RegisterPage() {
         ...(otp.verified ? { otp_challenge_id: otp.challengeId } : {}),
       };
       const data = await register(body);
-      navigate("/customer", { replace: true, state: { welcome: data.profile } });
+      // A quote chosen before sign-up is saved on the My quotes page.
+      navigate(readJourney().pendingSave ? "/customer/quotes" : "/customer",
+               { replace: true, state: { welcome: data.profile } });
     } catch (err) {
       setErrors(err.fieldErrors || {});
       setBanner(err.message);

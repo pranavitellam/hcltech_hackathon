@@ -25,7 +25,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     settings.check_secrets()
     logging.basicConfig(level=logging.INFO)
-    app = FastAPI(title="SecureShield API", version="0.2.0")
+    app = FastAPI(title="SecureShield API", version="0.3.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],

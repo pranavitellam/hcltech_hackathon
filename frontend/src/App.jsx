@@ -1,31 +1,63 @@
-import { Link, Navigate, Route, Routes } from "react-router";
+import { Link, NavLink, Navigate, Outlet, Route, Routes } from "react-router";
 import { useAuth } from "./shared/auth.jsx";
 import RequireRole from "./shared/RequireRole.jsx";
 import LoginPage from "./shared/LoginPage.jsx";
 import RegisterPage from "./customer/RegisterPage.jsx";
 import CustomerLayout from "./customer/CustomerLayout.jsx";
 import AccountPage from "./customer/AccountPage.jsx";
+import QuotesPage, { QuoteDetailPage } from "./customer/QuotesPage.jsx";
+import QuickQuote from "./catalog/QuickQuote.jsx";
+import PlansPage from "./catalog/PlansPage.jsx";
+import ComparePage from "./catalog/ComparePage.jsx";
+import QuotePage from "./catalog/QuotePage.jsx";
 import StaffLayout from "./staff/StaffLayout.jsx";
 import AdminLayout from "./admin/AdminLayout.jsx";
 import UsersPage from "./admin/UsersPage.jsx";
 
 const STAFF_ROLES = ["claims_officer", "senior_claims_manager", "underwriter"];
 
-function PublicHome() {
+// Header for the public pages (home, plans, compare, premium, sign-in).
+function PublicLayout() {
   const { user } = useAuth();
   return (
-    <main className="page narrow">
-      <h1>SecureShield</h1>
-      <p className="lead">Compare health plans, see exactly how your premium is calculated, buy online and track claims.</p>
-      <p className="muted">Quick quote arrives in step 3.</p>
-      {user ? (
-        <Link className="button" to={user.home}>Go to your dashboard</Link>
-      ) : (
-        <div className="row">
-          <Link className="button" to="/register">Create an account</Link>
-          <Link className="button secondary" to="/login">Sign in</Link>
-        </div>
-      )}
+    <>
+      <header className="topbar">
+        <Link to="/" className="brand plain">SecureShield</Link>
+        <nav>
+          <NavLink to="/plans">Plans</NavLink>
+          <NavLink to="/compare">Compare</NavLink>
+        </nav>
+        {user ? (
+          <Link className="button small" to={user.home}>My account</Link>
+        ) : (
+          <>
+            <Link to="/login">Sign in</Link>
+            <Link className="button small" to="/register">Create account</Link>
+          </>
+        )}
+      </header>
+      <Outlet />
+    </>
+  );
+}
+
+function PublicHome() {
+  return (
+    <main className="page home">
+      <section>
+        <h1>Insurance you can understand</h1>
+        <p className="lead">
+          Compare health plans from three insurers, see exactly how each premium is calculated, and buy online.
+        </p>
+        <ul className="trust">
+          <li>Four plans compared side by side</li>
+          <li>Cashless treatment at up to 11,500 hospitals</li>
+          <li>30-day free-look period</li>
+          <li>5% online discount</li>
+        </ul>
+        <p className="muted small">Plans, insurers and figures are sample data for this demo.</p>
+      </section>
+      <QuickQuote />
     </main>
   );
 }
@@ -33,12 +65,19 @@ function PublicHome() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<PublicHome />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<PublicHome />} />
+        <Route path="/plans" element={<PlansPage />} />
+        <Route path="/compare" element={<ComparePage />} />
+        <Route path="/quote/:code" element={<QuotePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
 
       <Route path="/customer" element={<RequireRole roles={["customer"]}><CustomerLayout /></RequireRole>}>
         <Route index element={<AccountPage />} />
+        <Route path="quotes" element={<QuotesPage />} />
+        <Route path="quotes/:ref" element={<QuoteDetailPage />} />
       </Route>
 
       <Route path="/staff" element={<RequireRole roles={STAFF_ROLES}><StaffLayout /></RequireRole>} />

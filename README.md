@@ -113,6 +113,39 @@ creates a customer.
   `LOGIN_MAX_FAILURES`, `LOGIN_LOCK_MINUTES`. The API refuses to start if
   `JWT_SECRET` is shorter than 32 characters or the PAN keys are missing.
 
+## Plans, quotes and pricing
+
+One engine, `backend/app/pricing/engine.py` `quote()`, prices every screen, saved quotes,
+proposals (step 4) and the AI advisor (step 10). It is a pure function over the rating
+tables, which are loaded from the database (seeded from `db/seed/data/catalog.json`).
+
+```
+plan premium = base(plan, cover) x family-type factor x age-band factor of the eldest   -> rupee, half up
+discount     = online discount % x plan premium                                          -> rupee, half up
+total        = plan premium - discount + add-ons + taxes (tax rate from config, 0% in demo)
+```
+
+Money is `Decimal` in Python and `NUMERIC(12,2)` in the database. Every result carries a
+`trace` (the "Why this price?" list), each step naming its source rating table.
+
+**Not rated, on purpose.** The engine returns `rated: false` with a reason instead of
+inventing a price when: the eldest member is over 50 (the brief's age bands stop at 50;
+underwriting decides older members in step 4), the family shape is not in the table (for
+example 1 adult + 1 child), the plan is not offered at that cover (Premier Health at
+5 lakh), or the cover is above INR 20 lakh (needs underwriting).
+
+| Endpoint | Who | What |
+|----------|-----|------|
+| `GET /api/plans?members=self:35,spouse:33,son:6&cover=1000000&pin=411013` | anyone | Plans with premiums. Filters `no_copay`, `maternity`, `max_waiting_months`, `max_premium`; `sort=recommended,premium,waiting,hospitals` |
+| `GET /api/plans/compare?ids=OR-CB,BG-FS,HL-PH` (+ members, cover) | anyone | Up to 3 plans side by side, with the best value per row |
+| `GET /api/plans/{code}` | anyone | One plan |
+| `POST /api/quotes/preview` | anyone | Full breakdown and trace. The request has no price fields; extra fields are rejected |
+| `POST /api/customer/quotes`, `GET /api/customer/quotes[/{ref}]` | customer | Save a quote (reference like `FS-10L-2026-1125`, valid 7 days, "emailed" through the mock channel), list and read your own |
+
+In the UI: quick quote on the home page, then **Plans** (filter, sort, tick up to 3 to
+compare), **Compare**, and **View premium** (cover selector, add-ons, "Why this price?",
+Save quote). Choices are kept in `sessionStorage` while you move around, sign in or sign up.
+
 ## Demo clock
 
 The brief's demo takes place on **25 Nov 2026** (the new policy starts 26 Nov 2026, the
@@ -141,7 +174,7 @@ backend/
   app/
     core/          config, database, business clock, migration runner, /health
     auth/          sign-up, login, sessions, role guards                (step 2)
-    catalog/       plans and comparison                                 (step 3)
+    catalog/       plans, filters and comparison                        (step 3)
     pricing/       the one quote() engine                               (step 3)
     underwriting/  proposal rules                                       (step 4)
     payments/      idempotent mock payment                              (step 5)
