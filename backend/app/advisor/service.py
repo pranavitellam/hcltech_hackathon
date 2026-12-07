@@ -313,7 +313,9 @@ def _reason(p: PlanOut, need: Need) -> str:
         "hospitals": f"{p.cashless_hospitals:,} cashless hospitals",
         "budget": f"the lowest premium that fits, {inr(p.premium.plan_premium)} a year",
     }[need.primary]
-    extras = [f"{p.room_rent_rule.lower()} room rent",
+    # The rule already reads as a room ("Any room", "Single private room"), so "any room
+    # room rent" would stutter.
+    extras = [f"room rent: {p.room_rent_rule.lower()}",
               f"{_pct(p.claim_settlement_ratio)}% claim settlement ratio"]
     return f"{p.name} from {p.insurer} gives you {lead}; {' and '.join(extras)}."
 
